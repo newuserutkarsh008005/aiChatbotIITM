@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "IIT Madras website AI tutor backend with week-wise RAG knowledge base",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
@@ -16,6 +19,7 @@
   },
   "dependencies": {
     "@google/genai": "^1.30.0",
+    "@napi-rs/canvas": "^0.1.80",
     "@prisma/client": "6.19.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
