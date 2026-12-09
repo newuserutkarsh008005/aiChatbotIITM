@@ -1,7 +1,9 @@
 import fs from 'node:fs/promises';
-import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 export async function extractPdfPages(filePath) {
+  // Load PDF.js only when a PDF is actually processed. Importing the API
+  // must not crash the whole serverless function during cold start.
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
   const data = new Uint8Array(await fs.readFile(filePath));
   const pdf = await getDocument({ data, useSystemFonts: true }).promise;
   const pages = [];
@@ -12,7 +14,7 @@ export async function extractPdfPages(filePath) {
       .filter(item => typeof item.str === 'string')
       .map(item => item.str)
       .join(' ')
-      .replace(/\s+/g, ' ')
+      .replace(/\\s+/g, ' ')
       .trim();
     pages.push({ pageNumber, text });
   }
