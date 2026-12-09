@@ -1,0 +1,200 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model StudyDocument {
+  id              String          @id @default(cuid())
+  title           String
+  fileName        String
+  mimeType        String
+  localPath       String
+  courseCode      String
+  courseName      String
+  weekNumber      Int?
+  documentType    DocumentType    @default(NOTES)
+  examType        String?
+  examDate        DateTime?
+  totalMarks      Float?
+  durationMinutes Int?
+  program         String?
+  academicLevel   String?
+  contentCategory String?
+  sourceFormat    String?
+  sourceHash      String?
+  originalFilename String?
+  uploadedBy      String?
+  contentRecordCount Int?
+  originalContent Json?
+  processingStartedAt DateTime?
+  status          DocumentStatus  @default(PENDING)
+  pageCount       Int?
+  chunkCount      Int             @default(0)
+  contentJson     Json?
+  errorMessage    String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  processedAt     DateTime?
+  chunks          DocumentChunk[]
+  questions       Question[]
+
+  @@unique([courseCode, weekNumber, fileName])
+  @@unique([courseCode, contentCategory, sourceHash])
+  @@index([courseCode, weekNumber])
+  @@index([courseCode, documentType])
+  @@index([status, createdAt])
+}
+
+model DocumentChunk {
+  id         String                 @id @default(cuid())
+  documentId String
+  content    String
+  pageStart  Int
+  pageEnd    Int
+  chunkIndex Int
+  createdAt  DateTime               @default(now())
+  embedding  Unsupported("vector")?
+  document   StudyDocument          @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, chunkIndex])
+  @@index([documentId])
+}
+
+model Question {
+  id               String       @id @default(cuid())
+  documentId       String
+  questionNumber   Int
+  sourceQuestionNumber String?
+  sourceKey        String?
+  questionText     String       @db.Text
+  questionType     String       @default("MCQ")
+  marks            Float?
+  options          Json?
+  officialAnswer   Json?
+  aiSuggestedAnswer Json?
+  answerSource     AnswerSource @default(UNVERIFIED)
+  aiExplanation    String?      @db.Text
+  topic            String?
+  difficulty       String?
+  pageNumber       Int?
+  needsReview      Boolean      @default(false)
+  extractionStatus String       @default("PENDING")
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  document StudyDocument     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  attempts QuestionAttempt[]
+  mockTests MockTestQuestion[]
+
+  @@unique([documentId, sourceKey])
+  @@index([topic])
+  @@index([documentId])
+  @@index([documentId, topic])
+  @@index([documentId, questionType])
+}
+
+model QuestionAttempt {
+  id               String   @id @default(cuid())
+  sessionId        String
+  questionId       String
+  submittedAnswer  Json
+  correctness      Boolean? @map("isCorrect")
+  timeTakenSeconds Int?
+  createdAt        DateTime @default(now())
+
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId, createdAt])
+  @@index([sessionId, questionId, createdAt])
+  @@index([questionId])
+}
+
+model MockTest {
+  id              String             @id @default(cuid())
+  sessionId       String
+  courseCode      String
+  title           String
+  totalMarks      Float
+  durationMinutes Int
+  startedAt       DateTime           @default(now())
+  submittedAt     DateTime?
+  score           Float?
+  status          MockTestStatus     @default(IN_PROGRESS)
+  questions       MockTestQuestion[]
+
+  @@index([sessionId, startedAt])
+}
+
+model MockTestQuestion {
+  id             String @id @default(cuid())
+  mockTestId     String
+  questionId     String
+  order          Int
+  marksPossible  Float?
+  selectedAnswer Json?
+  marksAwarded   Float?
+
+  mockTest MockTest @relation(fields: [mockTestId], references: [id], onDelete: Cascade)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([mockTestId, questionId])
+  @@unique([mockTestId, order])
+}
+
+model Conversation {
+  id         String    @id @default(cuid())
+  sessionId  String    @unique
+  courseCode String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  messages   Message[]
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  role           MessageRole
+  content        String
+  provider       String?
+  visuals        Json?
+  createdAt      DateTime     @default(now())
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+}
+
+enum DocumentType {
+  NOTES
+  PYQ
+  QUIZ
+  END_TERM
+}
+
+enum AnswerSource {
+  OFFICIAL
+  AI_GENERATED
+  UNVERIFIED
+}
+
+enum MockTestStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+}
+
+enum DocumentStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+enum MessageRole {
+  USER
+  ASSISTANT
+}

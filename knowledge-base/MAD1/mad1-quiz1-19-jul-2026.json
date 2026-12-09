@@ -1,0 +1,207 @@
+{
+  "title": "MAD 1 Quiz 1 - 19 Jul 2026 - Set 1-2",
+  "course": "Modern Application Development I",
+  "courseCode": "BSCCS2003",
+  "documentType": "QUIZ",
+  "examType": "Quiz 1",
+  "examDate": "2026-07-19",
+  "sourcePdf": "test-papers/MAD-1-Quiz-1-19-Jul-2026-Set-1-2-Quiz-Space.pdf",
+  "total_questions": 13,
+  "total_marks": 39,
+  "duration_minutes": 120,
+  "questions": [
+    {
+      "id": 1,
+      "source_page": 1,
+      "marks": 2,
+      "type": "single_choice",
+      "question": "Which of the following pairs correctly identifies one block-level element and one inline element?",
+      "options": {
+        "A": "Block: <span> | Inline: <div>",
+        "B": "Block: <div> | Inline: <a>",
+        "C": "Block: <h1> | Inline: <p>",
+        "D": "Block: <span> | Inline: <h5>"
+      },
+      "correct_answer": "B",
+      "answer": "Block: <div> | Inline: <a>",
+      "explanation": "<div> is a block-level element, while <a> is an inline element."
+    },
+    {
+      "id": 2,
+      "source_page": 1,
+      "marks": 2,
+      "type": "single_choice",
+      "question": "Consider the following HTML and Python Flask code. Assume the Flask app is running at http://127.0.0.1:5000. Statement 1: Accessing the URL directly in the browser makes a GET request. Statement 2: Clicking the Submit button invokes the POST request method. Which statements are correct?",
+      "code": {
+        "numbers.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<body>\n<form method=\"POST\" action=\"/\">\n<h3>Enter a number: <input type=text name=\"txtn\"></h3>\n<h3><input type=\"submit\"></h3>\n</form>\n</body>\n</html>",
+        "app.py": "from flask import Flask, request, render_template\napp = Flask(__name__)\n\n@app.route('/', methods=['GET', 'POST'])\ndef numbers():\n    if request.method == 'POST':\n        L = []\n        n = int(request.form['txtn'])\n        for i in range(n):\n            L.append(i)\n        return str(L)\n    else:\n        return render_template('numbers.html')\n\napp.run(debug=True)"
+      },
+      "options": {
+        "A": "Both statements are correct",
+        "B": "Both statements are incorrect",
+        "C": "Statement 1 is incorrect, but statement 2 is correct",
+        "D": "Statement 2 is incorrect, but statement 1 is correct"
+      },
+      "correct_answer": "A",
+      "answer": "Both statements are correct",
+      "explanation": "Browser navigation uses GET by default. The HTML form explicitly specifies method POST, so submitting it sends a POST request."
+    },
+    {
+      "id": 3,
+      "source_page": 3,
+      "marks": 4,
+      "type": "single_choice",
+      "question": "Using the HTML and Flask code in Question 2, what will be the rendered output when the form is submitted with input value 5?",
+      "input": { "field": "txtn", "value": "5" },
+      "options": {
+        "A": "404 Not Found",
+        "B": "[0, 1, 2, 3, 4]",
+        "C": "[]",
+        "D": "[1, 2, 3, 4, 5]"
+      },
+      "correct_answer": "B",
+      "answer": "[0, 1, 2, 3, 4]",
+      "explanation": "range(5) generates numbers from 0 to 4. All five numbers are appended to the list and returned as a string."
+    },
+    {
+      "id": 4,
+      "source_page": 4,
+      "marks": 3,
+      "type": "single_choice",
+      "question": "A web server has an outgoing bandwidth of 6 Gbps, and each client requires 2 Mbps. What is the maximum number of concurrent requests allowed? Use 1 KB = 1000 bytes, 1 MB = 1000 KB, and so on.",
+      "options": { "A": "3", "B": "30", "C": "3000", "D": "300" },
+      "correct_answer": "C",
+      "answer": "3000",
+      "explanation": "6 Gbps = 6000 Mbps. Maximum clients = 6000 / 2 = 3000."
+    },
+    {
+      "id": 5,
+      "source_page": 4,
+      "marks": 3,
+      "type": "single_choice",
+      "question": "Consider the following Flask code. What will be the output when you run python app.py 7 in the terminal and then access http://localhost:5000/calculate/6 in the browser?",
+      "code": {
+        "app.py": "from flask import Flask\nimport sys\n\napp = Flask(__name__)\nMULTIPLIER = int(sys.argv[1]) if len(sys.argv) > 1 else 2\n\n@app.route('/calculate/<int:value>')\ndef calculate(value):\n    return f'Result: {value * MULTIPLIER}'\n\nif __name__ == '__main__':\n    app.run()"
+      },
+      "options": { "A": "Result: 42", "B": "Result: 13", "C": "Result: 7", "D": "Result: 12" },
+      "correct_answer": "A",
+      "answer": "Result: 42",
+      "explanation": "The command-line argument 7 becomes MULTIPLIER. The URL supplies value 6. Therefore 6 * 7 = 42."
+    },
+    {
+      "id": 6,
+      "source_page": 5,
+      "marks": 3,
+      "type": "single_choice",
+      "question": "Consider the following Python Flask code. Assume the app runs at http://127.0.0.1:5000. What is rendered for the URL http://127.0.0.1:5000/total?price=5&qty=2?",
+      "code": {
+        "app.py": "from flask import Flask, request\napp = Flask(__name__)\n\n@app.route('/total')\ndef total():\n    price = request.args.get('price', 0)\n    qty = request.args.get('qty', 1)\n    result = price * qty\n    return str(result)\n\napp.run()"
+      },
+      "options": { "A": "55", "B": "52", "C": "10", "D": "TypeError" },
+      "correct_answer": "D",
+      "answer": "TypeError",
+      "explanation": "request.args.get() returns strings. Therefore price and qty are both strings. Python cannot multiply one string by another string, resulting in TypeError."
+    },
+    {
+      "id": 7,
+      "source_page": 6,
+      "marks": 3,
+      "type": "single_choice",
+      "question": "Consider the following Python code. What text output is generated when this script is executed using the command python app.py?",
+      "code": {
+        "app.py": "from string import Template\n\nstudent_record = ['Siya', 'Sunita']\n\nfor name in student_record:\n    template_layout = 'Student Name: $name '\n    template = Template(template_layout)\n    print(template.substitute(name=name))"
+      },
+      "options": { "A": "Student Name: Siya Sunita", "B": "Student Name: Siya Student Name: Sunita", "C": "Student Name: Sunita", "D": "Key Error" },
+      "correct_answer": "B",
+      "answer": "Student Name: Siya Student Name: Sunita",
+      "explanation": "The loop processes both names and prints one line for each: Student Name: Siya and Student Name: Sunita."
+    },
+    {
+      "id": 8,
+      "source_page": 7,
+      "marks": 3,
+      "type": "single_choice",
+      "question": "Consider the following Python Flask code. Assume the app is running at http://127.0.0.1:5000. What response is returned when http://127.0.0.1:5000/user/admin is accessed?",
+      "code": {
+        "app.py": "from flask import Flask\napp = Flask(__name__)\n\n@app.route('/user/<name>')\ndef user(name):\n    return f'User: {name}'\n\n@app.route('/user/admin')\ndef admin():\n    return 'Admin Panel'\n\napp.run()"
+      },
+      "options": { "A": "Admin Panel", "B": "User: admin", "C": "404 Error", "D": "Internal Server Error" },
+      "correct_answer": "A",
+      "answer": "Admin Panel",
+      "explanation": "The exact static route /user/admin matches the request and returns Admin Panel."
+    },
+    {
+      "id": 9,
+      "source_page": 8,
+      "marks": 3,
+      "type": "multiple_choice",
+      "question": "Consider the following Python Flask code. Assume the app is running at http://127.0.0.1:5000. Which URL requests will return Not Found? Select all that apply.",
+      "code": {
+        "app.py": "from flask import Flask\napp = Flask(__name__)\n\n@app.route('/calculate/<int:v1>/<int:v2>')\ndef compute(v1, v2):\n    try:\n        return f'{v1 / v2}'\n    except:\n        return 'Arithmetic operation error!'\n\napp.run(debug=True)"
+      },
+      "options": {
+        "A": "http://127.0.0.1:5000/calculate/10/5",
+        "B": "http://127.0.0.1:5000/calculate/3/0.2",
+        "C": "http://127.0.0.1:5000/calculate/3/2?v1=1",
+        "D": "http://127.0.0.1:5000/calculate?v1=5&v2=2"
+      },
+      "correct_answer": ["B", "D"],
+      "answer": ["http://127.0.0.1:5000/calculate/3/0.2", "http://127.0.0.1:5000/calculate?v1=5&v2=2"],
+      "explanation": "The route requires exactly two integer path parameters. B contains 0.2, which is not accepted by the integer converter. D does not contain the required path parameters. Query parameters cannot replace path parameters."
+    },
+    {
+      "id": 10,
+      "source_page": 9,
+      "marks": 3,
+      "type": "multiple_choice",
+      "question": "Consider the following Python Jinja2 template code. Which command or commands correctly render the required output? Select all that apply.",
+      "code": {
+        "main.py": "from jinja2 import Template\nimport sys\n\nt = '''\nBetter learning path of App Dev courses:\n=>{{course[0]}} => {{course[1]}} => {{course[2]}} => {{course[3]}}\n'''\ncourse = sys.argv[1:]\nrender_t = Template(t)\noutput = render_t.render(course=course)\nprint(output)"
+      },
+      "required_output": "Better learning path of App Dev courses:\n=>MAD1 => MAD2 => MAD1_Project => MAD2_Project",
+      "options": {
+        "A": "python main.py MAD1 MAD2 MAD1_Project MAD2_Project (with project names split into separate arguments)",
+        "B": "python main.py MAD1 MAD2 MAD1_Project MAD2_Project",
+        "C": "python main.py \"MAD1 MAD2 MAD1_Project MAD2_Project\"",
+        "D": "python main.py MAD1 MAD2 \"MAD1_Project\" \"MAD2_Project\""
+      },
+      "correct_answer": ["B", "D"],
+      "answer": ["python main.py MAD1 MAD2 MAD1_Project MAD2_Project", "python main.py MAD1 MAD2 \"MAD1_Project\" \"MAD2_Project\""],
+      "explanation": "sys.argv[1:] collects command-line arguments. B and D provide four arguments in the required order. C passes the entire sequence as one argument."
+    },
+    {
+      "id": 11,
+      "source_page": 9,
+      "marks": 3,
+      "type": "numerical",
+      "question": "Suppose a client machine C is communicating with a data center D located 12,500 km away from C. Assume that the TCP connection has been established and is kept alive. Calculate the RTT (Round Trip Time) in ms for an HTTP request. Assume speed of light in cable is 2e8 m/s.",
+      "correct_answer": 125,
+      "unit": "ms",
+      "explanation": "Distance = 12,500 km = 12,500,000 m. One-way propagation time = 12,500,000 / (2 * 10^8) = 0.0625 seconds = 62.5 ms. RTT = 2 * 62.5 = 125 ms."
+    },
+    {
+      "id": 12,
+      "source_page": 10,
+      "marks": 2,
+      "type": "numerical",
+      "question": "Suppose you have a document which contains only lower-case alphabets. How many bits are required to encode a character such that the size of the document is minimum? The document contains all lower-case alphabets. Code for each alphabet should be of the same length.",
+      "correct_answer": 5,
+      "unit": "bits per character",
+      "explanation": "There are 26 lowercase alphabets. 2^4 = 16 is insufficient, while 2^5 = 32 is sufficient. Therefore 5 bits are required."
+    },
+    {
+      "id": 13,
+      "source_page": 10,
+      "marks": 5,
+      "type": "single_choice",
+      "question": "Consider the following Python Jinja2 template code. Which of the following students is classified as Pass by the template?",
+      "code": {
+        "Python/Jinja2": "from jinja2 import Template\n\nstudents = [\n    {'name': 'Alice', 'marks': [80, 90]},\n    {'name': 'Bob', 'marks': [50, 40]},\n    {'name': 'Kittu', 'marks': [51, 66]},\n    {'name': 'Carol', 'marks': [100]}\n]\n\ntemplate = Template('''\n{% for student in students %}\n    {% set avg = (student.marks | sum) / (student.marks | length) %}\n    {{ student.name }} :\n    {% if avg > 75 %}\n        Distinction\n    {% elif avg > 50 %}\n        Pass\n    {% else %}\n        Fail\n    {% endif %}\n{% endfor %}\n''')\n\nprint(template.render(students=students))"
+      },
+      "options": { "A": "Alice", "B": "Bob", "C": "Kittu", "D": "Carol" },
+      "correct_answer": "C",
+      "answer": "Kittu",
+      "explanation": "Alice average = 85 (Distinction). Bob average = 45 (Fail). Kittu average = 58.5 (Pass). Carol average = 100 (Distinction). The Pass condition is avg > 50 after checking avg > 75."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "title": "MAD 1 Quiz 2 - 16 Aug 2026",
+  "course": "Modern Application Development I",
+  "courseCode": "BSCCS2003",
+  "documentType": "QUIZ",
+  "examType": "Quiz 2",
+  "examDate": "2026-08-16",
+  "sourcePdf": "test-papers/MAD-1-Quiz-2-16-Aug-2026-Quiz-Space.pdf",
+  "metadata": {
+    "questions": 13,
+    "marks": 39,
+    "duration_minutes": 120
+  },
+  "sourceNote": "Correct answers are taken from the green-marked answers in the source PDF. Image-only question/code/option content is recorded as unavailable and must not be inferred.",
+  "questions": [
+    {
+      "number": 1,
+      "source_page": 1,
+      "marks": 3,
+      "type": "single_select",
+      "question": "Consider the Flask SQLAlchemy data model. What is the output after the following Python code is executed? (Assume all entries are successfully committed to the database)",
+      "source_image_content": "Data model and Python code are embedded in the PDF image and are not present in the extracted text.",
+      "options": [
+        { "value": "A", "text": "4" },
+        { "value": "B", "text": "3" },
+        { "value": "C", "text": "2" },
+        { "value": "D", "text": "1" }
+      ],
+      "correct_answers": ["D"]
+    },
+    {
+      "number": 2,
+      "source_page": 2,
+      "marks": 3,
+      "type": "single_select",
+      "question": "Consider the following models: Course and Enrollment corresponding to tables course and enrollment in SQLite database. Based on the model schemas, what relationship do the classes Course and Enrollment share?",
+      "source_image_content": "Model schemas are embedded in the PDF image and are not present in the extracted text.",
+      "options": [
+        { "value": "A", "text": "Many-to-Many" },
+        { "value": "B", "text": "One-to-Many" },
+        { "value": "C", "text": "One-to-One" },
+        { "value": "D", "text": "The tables are not at all related" }
+      ],
+      "correct_answers": ["B"]
+    },
+    {
+      "number": 3,
+      "source_page": 2,
+      "marks": 3,
+      "type": "single_select",
+      "question": "Which of the following statements is correct? Statement 1: In Server-Side Rendering (SSR), the client's browser receives a nearly empty HTML skeleton and relies heavily on client-side JavaScript execution to fetch data and construct the Document Object Model (DOM). Statement 2: Client-Side Rendering (CSR) reduces the immediate processing load on the web server by offloading UI layout rendering tasks to the user's browser engine.",
+      "options": [
+        { "value": "A", "text": "Both are incorrect" },
+        { "value": "B", "text": "Both are correct" },
+        { "value": "C", "text": "Only Statement 1 is correct" },
+        { "value": "D", "text": "Only Statement 2 is correct" }
+      ],
+      "correct_answers": ["D"]
+    },
+    {
+      "number": 4,
+      "source_page": 3,
+      "marks": 3,
+      "type": "single_select",
+      "question": "A recipe webpage needs to display two distinct sections: a list of ingredients where the order does not matter, and a sequence of cooking steps that must be followed in order. Which combination of HTML list container tags is most appropriate for these sections?",
+      "options_image_content": "The four HTML tag combinations are embedded as images and are not present in the extracted text.",
+      "correct_answers": ["D"]
+    },
+    {
+      "number": 5,
+      "source_page": 3,
+      "marks": 3,
+      "type": "single_select",
+      "question": "Consider the following Python Jinja2 templating code.",
+      "source_image_content": "Jinja2 code is embedded in the PDF image and is not present in the extracted text.",
+      "options": [
+        { "value": "A", "text": "Nothing will be rendered in place of x" },
+        { "value": "B", "text": "0" },
+        { "value": "C", "text": "1" },
+        { "value": "D", "text": "2" }
+      ],
+      "correct_answers": ["A"]
+    },
+    {
+      "number": 6,
+      "source_page": 4,
+      "marks": 5,
+      "type": "single_select",
+      "question": "Consider the following Flask application structure and code. Which of the following statements about the template rendering behavior is correct?",
+      "source_image_content": "Application structure, code, and most answer options are embedded as images and are not present in the extracted text.",
+      "options": [
+        { "value": "D", "text": "All routes fail because Flask requires templates to be in a default folder" }
+      ],
+      "correct_answers": ["C"]
+    },
+    {
+      "number": 7,
+      "source_page": 5,
+      "marks": 2,
+      "type": "single_select",
+      "question": "Question content is embedded as an image in the PDF and is not recoverable from the text layer.",
+      "source_image_content": "Prompt and code/cURL image are embedded in the PDF.",
+      "options": [
+        { "value": "A", "text": "Sends a PUT request to update data using form format" },
+        { "value": "B", "text": "Sends a PUT request using JSON encoding" },
+        { "value": "C", "text": "Sends a GET request to retrieve user information" },
+        { "value": "D", "text": "Sends a DELETE request to remove user data" }
+      ],
+      "correct_answers": ["A"]
+    },
+    {
+      "number": 8,
+      "source_page": 6,
+      "marks": 2,
+      "type": "single_select",
+      "question": "In the context of asynchronous updates, which of the following statements is correct?",
+      "options": [
+        { "value": "A", "text": "It updates a web page without reloading the whole page" },
+        { "value": "B", "text": "It leads to better user experience as it involves quick response on the main page with minimal data to refresh" },
+        { "value": "C", "text": "Both statements A and B are correct" },
+        { "value": "D", "text": "None of these" }
+      ],
+      "correct_answers": ["C"]
+    },
+    {
+      "number": 9,
+      "source_page": 6,
+      "marks": 4,
+      "type": "single_select",
+      "question": "Consider the following Flask RESTful API code. What will be the response?",
+      "source_image_content": "Flask RESTful API code is embedded in the PDF image and is not present in the extracted text.",
+      "options": [
+        { "value": "A", "text": "{\"n\": 3}" },
+        { "value": "B", "text": "Runtime error" },
+        { "value": "C", "text": "400 Bad Request" },
+        { "value": "D", "text": "{}" }
+      ],
+      "correct_answers": ["A"]
+    },
+    {
+      "number": 10,
+      "source_page": 7,
+      "marks": 2,
+      "type": "numerical",
+      "question": "A magnetic disk can spin only in one direction with a constant speed of 6000 rpm. What is the maximum delay (worst-case latency) before data transfer starts (in milliseconds)?",
+      "answer": 10,
+      "unit": "ms"
+    },
+    {
+      "number": 11,
+      "source_page": 8,
+      "marks": 4,
+      "type": "multi_select",
+      "question": "Consider the following Flask app code. The app is running on http://127.0.0.1:5000. Which of the following commands will return a runtime error? Select all that apply.",
+      "source_image_content": "Flask app code and all command options are embedded as images and are not present in the extracted text.",
+      "correct_answers": ["A", "C"]
+    },
+    {
+      "number": 12,
+      "source_page": 8,
+      "marks": 2,
+      "type": "multi_select",
+      "question": "Which of the following statements is/are true about Document Object Model (DOM)? Select all that apply.",
+      "options": [
+        { "value": "A", "text": "It is the programming interface for web documents." },
+        { "value": "B", "text": "It is the abstract model of the document." },
+        { "value": "C", "text": "Its structure is rigid and cannot be changed once created." },
+        { "value": "D", "text": "It can only be manipulated with the help of JavaScript." }
+      ],
+      "correct_answers": ["A", "B"]
+    },
+    {
+      "number": 13,
+      "source_page": 9,
+      "marks": 3,
+      "type": "numerical",
+      "question": "An e-commerce web application stores user shopping cart information as server-side session state. Each active user session occupies an average of 4 KB of memory. During a flash sale, the application is expected to handle 1.5 million concurrent active sessions, all stored in a centralized Redis cache server. What is the minimum RAM capacity (in GB) required solely to store these session states? Assume that 1000B=1KB, 1000KB=1MB and so on.",
+      "answer": 6,
+      "unit": "GB"
+    }
+  ]
+}

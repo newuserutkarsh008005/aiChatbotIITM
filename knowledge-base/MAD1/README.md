@@ -1,0 +1,1 @@
+Place reviewed, generated week-wise JSON exports here if you want version-controlled source snapshots. The database remains the runtime knowledge store. Do not commit confidential or restricted course material without permission.

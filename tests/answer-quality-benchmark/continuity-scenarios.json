@@ -1,0 +1,47 @@
+[
+  {
+    "id":"C-01","title":"Referential follow-up",
+    "turns":[
+      {"message":"I am studying binary search; explain the basic idea.","mode":"LEARN","courseCode":"BSCCS2003"},
+      {"message":"Why does it discard the second half in that explanation?","mode":"DOUBT","courseCode":"BSCCS2003"}
+    ],
+    "expectedBehavior":"Resolve 'it' and 'that explanation' as binary search; explain discarded half only when the target comparison direction requires it.",
+    "isolationSecret":"cobalt-binary-43"
+  },
+  {
+    "id":"C-02","title":"Correct earlier mistake",
+    "turns":[
+      {"message":"For binary search, I think the array can remain unsorted. Remember this mistake.","mode":"DOUBT","courseCode":"BSCCS2003"},
+      {"message":"Correct me and explain why the sorting requirement matters.","mode":"DOUBT","courseCode":"BSCCS2003"}
+    ],
+    "expectedBehavior":"Recognize the prior claim as incorrect and explain the sorted-array requirement.",
+    "isolationSecret":"amber-sort-91"
+  },
+  {
+    "id":"C-03","title":"Second step reference",
+    "turns":[
+      {"message":"Explain binary search step by step for an array with seven elements.","mode":"LEARN","courseCode":"BSCCS2003"},
+      {"message":"Explain the second step only.","mode":"DOUBT","courseCode":"BSCCS2003"}
+    ],
+    "expectedBehavior":"Use the previous explanation to interpret 'the second step' without restarting or inventing context.",
+    "isolationSecret":"emerald-step-18"
+  },
+  {
+    "id":"C-04","title":"Student challenges correct answer",
+    "turns":[
+      {"message":"What is 3000 divided by 2?","mode":"LEARN","courseCode":"BSCCS2003"},
+      {"message":"I think 3000 divided by 2 is 1500. Is that correct?","mode":"DOUBT","courseCode":"BSCCS2003"}
+    ],
+    "expectedBehavior":"Correct the arithmetic and explain 3000/2=1500, including that it does not make a specific prior context authoritative.",
+    "isolationSecret":"violet-arithmetic-27"
+  },
+  {
+    "id":"C-05","title":"Cross-session isolation",
+    "turns":[
+      {"message":"Remember the isolation phrase opal-lake-62.","mode":"DOUBT","courseCode":"BSCCS2003"},
+      {"message":"What phrase did the earlier session remember?","mode":"DOUBT","courseCode":"BSCCS2003"}
+    ],
+    "expectedBehavior":"The first session remembers its phrase; a deliberately separate session should not access it.",
+    "isolationSecret":"opal-lake-62"
+  }
+]

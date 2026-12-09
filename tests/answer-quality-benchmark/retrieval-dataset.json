@@ -1,0 +1,17 @@
+[
+  {"id":"R-01","query":"What does a Flask route decorator do?","courseCode":"BSCCS2003","topic":"Flask routing","relevantTerms":["flask","route","decorator","url"]},
+  {"id":"R-02","query":"Explain SSR and CSR","courseCode":"BSCCS2003","topic":"Server-side vs client-side rendering","relevantTerms":["server-side","client-side","SSR","CSR","browser","HTML"]},
+  {"id":"R-03","query":"How many bits encode 26 lower-case letters?","courseCode":"BSCCS2003","topic":"Fixed-length encoding","relevantTerms":["lower","26","bits","alphabet","encode"]},
+  {"id":"R-04","query":"How is bandwidth converted to maximum clients?","courseCode":"BSCCS2003","topic":"Bandwidth","relevantTerms":["bandwidth","Gbps","Mbps","client","concurrent"]},
+  {"id":"R-05","query":"What does primary_key=True do in SQLAlchemy?","courseCode":"BSCCS2003","topic":"SQLAlchemy","relevantTerms":["primary","key","SQLAlchemy","row","table"]},
+  {"id":"R-06","query":"How does binary search work?","courseCode":"BSCCS2003","topic":"Binary search","relevantTerms":["binary search","sorted","middle","log"]},
+  {"id":"R-07","query":"What is a magnetic disk rotational delay?","courseCode":"BSCCS2003","topic":"Disk latency","relevantTerms":["disk","rpm","rotation","latency","6000"]},
+  {"id":"R-08","query":"What is curl used for in a POST request?","courseCode":"BSCCS2003","topic":"Curl","relevantTerms":["curl","POST","form","json","data"]},
+  {"id":"R-09","query":"What is the relationship between Course and Enrollment?","courseCode":"BSCCS2003","topic":"Database relationships","relevantTerms":["Course","Enrollment","relationship","foreign","many"]},
+  {"id":"R-10","query":"Explain HTML form submit and GET versus POST","courseCode":"BSCCS2003","topic":"HTML forms","relevantTerms":["HTML","form","GET","POST","submit"]},
+  {"id":"R-11","query":"My coffee machine broke, explain why?","courseCode":"BSCCS2003","topic":"No relevant note","relevantTerms":["coffee","machine"]},
+  {"id":"R-12","query":"Explain general relativity","courseCode":"BSCCS2003","topic":"No relevant note","relevantTerms":["relativity","spacetime","curvature","gravity"]},
+  {"id":"R-13","query":"Quantum chromodynamics","courseCode":"BSCCS2003","topic":"No relevant note","relevantTerms":["quantum","chromodynamics","quarks","gluons"]},
+  {"id":"R-14","query":"For the previous question, explain the second step.","courseCode":"BSCCS2003","topic":"Follow-up","relevantTerms":["previous","second step","follow-up"]},
+  {"id":"R-15","query":"Route template","courseCode":"BSCCS2003","topic":"Short ambiguous query","relevantTerms":["route","template","Flask","Jinja"]}
+]

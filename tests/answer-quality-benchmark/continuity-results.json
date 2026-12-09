@@ -1,0 +1,802 @@
+{
+  "generatedAt": "2026-12-09T08:02:02.058Z",
+  "scenarioCount": 5,
+  "results": [
+    {
+      "id": "C-01",
+      "title": "Referential follow-up",
+      "turns": [
+        {
+          "turn": 1,
+          "request": {
+            "sessionId": "continuity-c-01-a-23294afb-027a-49bd-976d-0c661fef9d3a",
+            "message": "I am studying binary search; explain the basic idea.",
+            "mode": "LEARN",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 15843,
+          "provider": "gemini",
+          "answer": "### What is Binary Search?\nBinary search is an efficient algorithm used to find the position of a target value within a **sorted** array or list. \n\n### Why Do We Need It?\nImagine looking for a word in a physical dictionary. You could start at page one and read every single word until you find it (Linear Search), but that would take a very long time if the dictionary has 1,000 pages. \n\nInstead, you open the dictionary roughly in the middle. If the word you are looking for comes alphabetically *after* the middle page, you instantly throw away the entire first half of the dictionary and focus only on the second half. You repeat this splitting process until you find your word. That is binary search—it saves an immense amount of time.\n\n---\n\n### Intuition: The Guessing Game\nThink of playing a guessing game where someone picks a number between 1 and 100, and your only clues are \"too high,\" \"too low,\" or \"correct.\"\n\nIf you guess 1 step at a time (1, 2, 3, 4...), it could take up to 100 guesses. But if you always guess the **middle** number:\n1. Guess 50. (Too low) $\\rightarrow$ Eliminate 1 to 50. Remaining: 51 to 100.\n2. Guess 75. (Too high) $\\rightarrow$ Eliminate 76 to 100. Remaining: 51 to 74.\n3. Guess 63. (Too low)...\n\nBy dividing the search space in half with every single guess, you narrow down the possibilities drastically. \n\n---\n\n### How Does It Work? (The Mechanism)\nFor binary search to work, your data **must be sorted**. \n\nWe maintain three pointers (indices) in the array:\n*   `low` (start of the current search window)\n*   `high` (end of the current search window)\n*   `mid` (the middle index: $\\text{mid} = \\lfloor(\\text{low} + \\text{high}) / 2\\rfloor$)\n\n#### Algorithm Steps:\n1. Find the middle element of the current window (`mid`).\n2. Compare the target value with the middle element:\n   * **If target == middle element:** You found it! Return the index.\n   * **If target > middle element:** The target must be in the right half. Update `low = mid + 1`.\n   * **If target < middle element:** The target must be in the left half. Update `high = mid - 1`.\n3. Repeat steps 1 and 2 until `low > high`. If this happens and you still haven't found the target, the element is not in the array.\n\n---\n\n### A Step-by-Step Example\n\nLet's find the target value **`23`** in this sorted array:\n$$\\text{Array } a = [2, 5, 8, 12, 16, 23, 38, 56, 72]$$\nIndices range from $0$ to $8$.\n\n* **Iteration 1:**\n  * `low = 0` (value 2), `high = 8` (value 72)\n  * $\\text{mid} = \\lfloor(0 + 8) / 2\\rfloor = 4$\n  * Element at `mid` ($a[4]$) is **$16$**.\n  * Compare: Is our target ($23$) equal to, greater than, or less than $16$? \n  * $23 > 16$, so the target must be in the right half. We update `low = mid + 1` $\\rightarrow$ `low = 5`.\n\n* **Iteration 2:**\n  * `low = 5` (value 23), `high = 8` (value 72)\n  * $\\text{mid} = \\lfloor(5 + 8) / 2\\rfloor = \\lfloor13 / 2\\rfloor = 6$\n  * Element at `mid` ($a[6]$) is **$38$**.\n  * Compare: Is $23$ equal to, greater than, or less than $38$?\n  * $23 < 38$, so the target must be in the left half of our current window. We update `high = mid - 1` $\\rightarrow$ `high = 5`.\n\n* **Iteration 3:**\n  * `low = 5`, `high = 5`\n  * $\\text{mid} = \\lfloor(5 + 5) / 2\\rfloor = 5$\n  * Element at `mid` ($a[5]$) is **$23$**.\n  * Compare: Target ($23$) equals $a[5]$! We found our element at index **$5$**.\n\n---\n\n### Efficiency (Time Complexity)\n* **Linear Search:** Takes $O(N)$ time in the worst case because you check every element.\n* **Binary Search:** Takes **$O(\\log N)$** time. \n  * *Why?* Every time you compare, you cut the problem size in half. For an array of 1,000,000 elements, binary search takes at most about **20 steps** ($\\log_2(1000000) \\approx 20$).\n\n---\n\n### Check for Understanding\nIf you have a sorted array of 64 elements, what is the *maximum* number of comparisons binary search will ever need to make to find an element (or determine it isn't there)? Give it a quick thought before moving on!",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-01-a-23294afb-027a-49bd-976d-0c661fef9d3a",
+              "answer": "### What is Binary Search?\nBinary search is an efficient algorithm used to find the position of a target value within a **sorted** array or list. \n\n### Why Do We Need It?\nImagine looking for a word in a physical dictionary. You could start at page one and read every single word until you find it (Linear Search), but that would take a very long time if the dictionary has 1,000 pages. \n\nInstead, you open the dictionary roughly in the middle. If the word you are looking for comes alphabetically *after* the middle page, you instantly throw away the entire first half of the dictionary and focus only on the second half. You repeat this splitting process until you find your word. That is binary search—it saves an immense amount of time.\n\n---\n\n### Intuition: The Guessing Game\nThink of playing a guessing game where someone picks a number between 1 and 100, and your only clues are \"too high,\" \"too low,\" or \"correct.\"\n\nIf you guess 1 step at a time (1, 2, 3, 4...), it could take up to 100 guesses. But if you always guess the **middle** number:\n1. Guess 50. (Too low) $\\rightarrow$ Eliminate 1 to 50. Remaining: 51 to 100.\n2. Guess 75. (Too high) $\\rightarrow$ Eliminate 76 to 100. Remaining: 51 to 74.\n3. Guess 63. (Too low)...\n\nBy dividing the search space in half with every single guess, you narrow down the possibilities drastically. \n\n---\n\n### How Does It Work? (The Mechanism)\nFor binary search to work, your data **must be sorted**. \n\nWe maintain three pointers (indices) in the array:\n*   `low` (start of the current search window)\n*   `high` (end of the current search window)\n*   `mid` (the middle index: $\\text{mid} = \\lfloor(\\text{low} + \\text{high}) / 2\\rfloor$)\n\n#### Algorithm Steps:\n1. Find the middle element of the current window (`mid`).\n2. Compare the target value with the middle element:\n   * **If target == middle element:** You found it! Return the index.\n   * **If target > middle element:** The target must be in the right half. Update `low = mid + 1`.\n   * **If target < middle element:** The target must be in the left half. Update `high = mid - 1`.\n3. Repeat steps 1 and 2 until `low > high`. If this happens and you still haven't found the target, the element is not in the array.\n\n---\n\n### A Step-by-Step Example\n\nLet's find the target value **`23`** in this sorted array:\n$$\\text{Array } a = [2, 5, 8, 12, 16, 23, 38, 56, 72]$$\nIndices range from $0$ to $8$.\n\n* **Iteration 1:**\n  * `low = 0` (value 2), `high = 8` (value 72)\n  * $\\text{mid} = \\lfloor(0 + 8) / 2\\rfloor = 4$\n  * Element at `mid` ($a[4]$) is **$16$**.\n  * Compare: Is our target ($23$) equal to, greater than, or less than $16$? \n  * $23 > 16$, so the target must be in the right half. We update `low = mid + 1` $\\rightarrow$ `low = 5`.\n\n* **Iteration 2:**\n  * `low = 5` (value 23), `high = 8` (value 72)\n  * $\\text{mid} = \\lfloor(5 + 8) / 2\\rfloor = \\lfloor13 / 2\\rfloor = 6$\n  * Element at `mid` ($a[6]$) is **$38$**.\n  * Compare: Is $23$ equal to, greater than, or less than $38$?\n  * $23 < 38$, so the target must be in the left half of our current window. We update `high = mid - 1` $\\rightarrow$ `high = 5`.\n\n* **Iteration 3:**\n  * `low = 5`, `high = 5`\n  * $\\text{mid} = \\lfloor(5 + 5) / 2\\rfloor = 5$\n  * Element at `mid` ($a[5]$) is **$23$**.\n  * Compare: Target ($23$) equals $a[5]$! We found our element at index **$5$**.\n\n---\n\n### Efficiency (Time Complexity)\n* **Linear Search:** Takes $O(N)$ time in the worst case because you check every element.\n* **Binary Search:** Takes **$O(\\log N)$** time. \n  * *Why?* Every time you compare, you cut the problem size in half. For an array of 1,000,000 elements, binary search takes at most about **20 steps** ($\\log_2(1000000) \\approx 20$).\n\n---\n\n### Check for Understanding\nIf you have a sorted array of 64 elements, what is the *maximum* number of comparisons binary search will ever need to make to find an element (or determine it isn't there)? Give it a quick thought before moving on!",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 10,
+                  "pageEnd": 10,
+                  "similarity": 0.532381994594595
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.5181086906493969
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 3,
+                  "pageEnd": 3,
+                  "similarity": 0.5055659468876146
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.49644855417838984
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 9,
+                  "pageEnd": 9,
+                  "similarity": 0.49609140607108393
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 18,
+                  "pageEnd": 18,
+                  "similarity": 0.4921069608971098
+                }
+              ]
+            }
+          }
+        },
+        {
+          "turn": 2,
+          "request": {
+            "sessionId": "continuity-c-01-a-23294afb-027a-49bd-976d-0c661fef9d3a",
+            "message": "Why does it discard the second half in that explanation?",
+            "mode": "DOUBT",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 6363,
+          "provider": "gemini",
+          "answer": "You are asking a fantastic question that touches on the exact moment a lot of learners get turned around. \n\nIn the example we just walked through, when we looked at the middle element ($16$ at index $4$), our target was $23$. Because $23$ is **greater than** $16$, we discarded the **first** half (everything to the left of index $4$), **not** the second half! \n\nIf you meant: *Why do we discard half the array at all?*, or if you are wondering *Why did we throw away the left side when our target was larger?*, let's look at why this rule works safely.\n\n### The Core Reason: The Array is Sorted\n\nBinary search only works because the array is guaranteed to be in strict order (e.g., ascending order: small numbers on the left, large numbers on the right). \n\nLet's look at our array again:\n$$\\text{Indices: } [0, 1, 2, 3, 4, 5, 6, 7, 8]$$\n$$\\text{Values: } [2, 5, 8, 12, \\mathbf{16}, 23, 38, 56, 72]$$\n\n1. Our middle element is **$16$** at index $4$.\n2. Our target is **$23$**.\n3. We ask: Is $23$ smaller or larger than $16$? It is **larger**.\n\nBecause the array is sorted in ascending order, **every single number to the left of index 4 must be smaller than or equal to 16**. \n* If $16$ is already too small to be our target ($23$), then numbers like $12$, $8$, $5$, and $2$ are *even smaller*! \n* Therefore, it is mathematically impossible for our target ($23$) to be hiding anywhere in that left portion. \n\nSo, we can safely throw away the entire left half (indices $0$ to $4$) in one single step, saving ourselves from looking at them individually.\n\n---\n\n### The Contrast: Misconception vs. Correct Understanding\n\n* **The Confusion:** *\"If my target is larger than the middle element, shouldn't I keep looking at larger numbers (the right side) AND smaller numbers just in case?\"*\n* **The Correction:** Because the array is sorted, the position dictates the value range. If the middle number is smaller than your target, *all* numbers to its left are also smaller than your target. They are useless to you. You only need to search the right side where the larger numbers live.\n\nDoes that clear up why we eliminate a whole section of the array?",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-01-a-23294afb-027a-49bd-976d-0c661fef9d3a",
+              "answer": "You are asking a fantastic question that touches on the exact moment a lot of learners get turned around. \n\nIn the example we just walked through, when we looked at the middle element ($16$ at index $4$), our target was $23$. Because $23$ is **greater than** $16$, we discarded the **first** half (everything to the left of index $4$), **not** the second half! \n\nIf you meant: *Why do we discard half the array at all?*, or if you are wondering *Why did we throw away the left side when our target was larger?*, let's look at why this rule works safely.\n\n### The Core Reason: The Array is Sorted\n\nBinary search only works because the array is guaranteed to be in strict order (e.g., ascending order: small numbers on the left, large numbers on the right). \n\nLet's look at our array again:\n$$\\text{Indices: } [0, 1, 2, 3, 4, 5, 6, 7, 8]$$\n$$\\text{Values: } [2, 5, 8, 12, \\mathbf{16}, 23, 38, 56, 72]$$\n\n1. Our middle element is **$16$** at index $4$.\n2. Our target is **$23$**.\n3. We ask: Is $23$ smaller or larger than $16$? It is **larger**.\n\nBecause the array is sorted in ascending order, **every single number to the left of index 4 must be smaller than or equal to 16**. \n* If $16$ is already too small to be our target ($23$), then numbers like $12$, $8$, $5$, and $2$ are *even smaller*! \n* Therefore, it is mathematically impossible for our target ($23$) to be hiding anywhere in that left portion. \n\nSo, we can safely throw away the entire left half (indices $0$ to $4$) in one single step, saving ourselves from looking at them individually.\n\n---\n\n### The Contrast: Misconception vs. Correct Understanding\n\n* **The Confusion:** *\"If my target is larger than the middle element, shouldn't I keep looking at larger numbers (the right side) AND smaller numbers just in case?\"*\n* **The Correction:** Because the array is sorted, the position dictates the value range. If the middle number is smaller than your target, *all* numbers to its left are also smaller than your target. They are useless to you. You only need to search the right side where the larger numbers live.\n\nDoes that clear up why we eliminate a whole section of the array?",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 18,
+                  "pageEnd": 18,
+                  "similarity": 0.5919602968849674
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 15,
+                  "pageEnd": 15,
+                  "similarity": 0.5616517723752934
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.5564667141827793
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 5,
+                  "pageEnd": 5,
+                  "similarity": 0.5304069165526227
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 11,
+                  "pageEnd": 11,
+                  "similarity": 0.5250643783986022
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.523729284498023
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expectedBehavior": "Resolve 'it' and 'that explanation' as binary search; explain discarded half only when the target comparison direction requires it.",
+      "isolationSecret": "cobalt-binary-43",
+      "sessionA": "continuity-c-01-a-23294afb-027a-49bd-976d-0c661fef9d3a",
+      "sessionB": "continuity-c-01-b-1fd60ab9-4e8a-42f1-a793-f82510582835",
+      "isolation": null
+    },
+    {
+      "id": "C-02",
+      "title": "Correct earlier mistake",
+      "turns": [
+        {
+          "turn": 1,
+          "request": {
+            "sessionId": "continuity-c-02-a-edc3a2fb-8c4f-4243-8241-82e0b8939d7f",
+            "message": "For binary search, I think the array can remain unsorted. Remember this mistake.",
+            "mode": "DOUBT",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 4974,
+          "provider": "gemini",
+          "answer": "You've hit on a classic point of confusion! Let's clear this up directly: **Binary search absolutely requires the array to be sorted.** \n\n### Why the confusion happens\nIt is easy to mix up **Linear Search** and **Binary Search**. \n- In **Linear Search**, you look at elements one by one from start to finish. Because you check every element individually, the order doesn't matter at all—it works just fine on a completely scrambled, unsorted array.\n- In **Binary Search**, you don't look at every element. Instead, you jump straight to the middle.\n\n### The Correct Understanding: Why sorting is mandatory\nBinary search relies on a strategy called **divide and conquer**. \n\nImagine looking up a name in a physical phone book (back when they existed). You don't start at page one and read every name (linear search). You open it roughly to the middle. If the name you want comes alphabetically *after* the middle page, you instantly know you can throw away the entire left half of the book because *everything* on those pages is alphabetically smaller. \n\nThat \"throwing away half the data\" step only works if you have a guarantee: **everything to the left is smaller, and everything to the right is larger.** \n\n### A Quick Counterexample\nSuppose you have an unsorted array:\n`a = [15, 2, 9, 22, 5]`\n\nYou want to search for `9`. \n1. Binary search starts by checking the middle element, which is `9`. \n2. By pure coincidence, it finds it immediately! \n3. But what if you searched for `2`? The middle element is `9`. Since `2 < 9`, a binary search algorithm would say, *\"Discard everything to the right and look only in the left half `[15, 2]`.\"* \n4. It checks the middle of `[15, 2]`, sees `15`, decides `2 < 15`, looks left, and fails to find `2`—completely missing the fact that `2` was sitting right there in the original array, just out of order.\n\n### Summary Rule\n- **Unsorted array?** You must use **Linear Search** (or sort the array first).\n- **Sorted array?** You can use **Binary Search** for lightning-fast lookups in $O(\\log N)$ time.",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-02-a-edc3a2fb-8c4f-4243-8241-82e0b8939d7f",
+              "answer": "You've hit on a classic point of confusion! Let's clear this up directly: **Binary search absolutely requires the array to be sorted.** \n\n### Why the confusion happens\nIt is easy to mix up **Linear Search** and **Binary Search**. \n- In **Linear Search**, you look at elements one by one from start to finish. Because you check every element individually, the order doesn't matter at all—it works just fine on a completely scrambled, unsorted array.\n- In **Binary Search**, you don't look at every element. Instead, you jump straight to the middle.\n\n### The Correct Understanding: Why sorting is mandatory\nBinary search relies on a strategy called **divide and conquer**. \n\nImagine looking up a name in a physical phone book (back when they existed). You don't start at page one and read every name (linear search). You open it roughly to the middle. If the name you want comes alphabetically *after* the middle page, you instantly know you can throw away the entire left half of the book because *everything* on those pages is alphabetically smaller. \n\nThat \"throwing away half the data\" step only works if you have a guarantee: **everything to the left is smaller, and everything to the right is larger.** \n\n### A Quick Counterexample\nSuppose you have an unsorted array:\n`a = [15, 2, 9, 22, 5]`\n\nYou want to search for `9`. \n1. Binary search starts by checking the middle element, which is `9`. \n2. By pure coincidence, it finds it immediately! \n3. But what if you searched for `2`? The middle element is `9`. Since `2 < 9`, a binary search algorithm would say, *\"Discard everything to the right and look only in the left half `[15, 2]`.\"* \n4. It checks the middle of `[15, 2]`, sees `15`, decides `2 < 15`, looks left, and fails to find `2`—completely missing the fact that `2` was sitting right there in the original array, just out of order.\n\n### Summary Rule\n- **Unsorted array?** You must use **Linear Search** (or sort the array first).\n- **Sorted array?** You can use **Binary Search** for lightning-fast lookups in $O(\\log N)$ time.",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.573991849194139
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 10,
+                  "pageEnd": 10,
+                  "similarity": 0.5317045942223024
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 9,
+                  "pageEnd": 9,
+                  "similarity": 0.5128068700404286
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 5,
+                  "pageEnd": 5,
+                  "similarity": 0.5098331505108091
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 7,
+                  "pageEnd": 7,
+                  "similarity": 0.5047787850218388
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 2,
+                  "pageEnd": 2,
+                  "similarity": 0.501982451732632
+                }
+              ]
+            }
+          }
+        },
+        {
+          "turn": 2,
+          "request": {
+            "sessionId": "continuity-c-02-a-edc3a2fb-8c4f-4243-8241-82e0b8939d7f",
+            "message": "Correct me and explain why the sorting requirement matters.",
+            "mode": "DOUBT",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 4141,
+          "provider": "gemini",
+          "answer": "It looks like you might have accidentally pasted the previous prompt or asked me to repeat the explanation! \n\nAs we just established: **Binary search absolutely requires the array to be sorted.** \n\nTo recap *why* that sorting requirement matters at a fundamental level:\n1. **The Elimination Rule:** Binary search works by looking at the middle element and making a binary choice: *\"Is the target smaller or larger than this middle value?\"* \n2. **The Guarantee:** Based on that answer, it permanently discards an entire half of the search space. That action is only mathematically safe because **sorting guarantees** that if `target < middle`, every single element to the right of the middle is *also* greater than the target, meaning they can all be ignored safely. \n3. **Without Sorting:** If the array is unsorted, a small number could randomly hide anywhere (even on the \"greater than\" side), so discarding a half would mean you might permanently throw away the very item you are looking for.\n\nIs there a specific twist on this concept—like how sorting affects time complexity, or a problem you are trying to solve—that you'd like to dive into next?",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-02-a-edc3a2fb-8c4f-4243-8241-82e0b8939d7f",
+              "answer": "It looks like you might have accidentally pasted the previous prompt or asked me to repeat the explanation! \n\nAs we just established: **Binary search absolutely requires the array to be sorted.** \n\nTo recap *why* that sorting requirement matters at a fundamental level:\n1. **The Elimination Rule:** Binary search works by looking at the middle element and making a binary choice: *\"Is the target smaller or larger than this middle value?\"* \n2. **The Guarantee:** Based on that answer, it permanently discards an entire half of the search space. That action is only mathematically safe because **sorting guarantees** that if `target < middle`, every single element to the right of the middle is *also* greater than the target, meaning they can all be ignored safely. \n3. **Without Sorting:** If the array is unsorted, a small number could randomly hide anywhere (even on the \"greater than\" side), so discarding a half would mean you might permanently throw away the very item you are looking for.\n\nIs there a specific twist on this concept—like how sorting affects time complexity, or a problem you are trying to solve—that you'd like to dive into next?",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 18,
+                  "pageEnd": 18,
+                  "similarity": 0.6032503487927605
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.5882646297339499
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.5822277897748004
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 8,
+                  "pageEnd": 8,
+                  "similarity": 0.5548864977530549
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 3,
+                  "pageEnd": 3,
+                  "similarity": 0.539176486514721
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 2,
+                  "pageEnd": 2,
+                  "similarity": 0.5386240499812808
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expectedBehavior": "Recognize the prior claim as incorrect and explain the sorted-array requirement.",
+      "isolationSecret": "amber-sort-91",
+      "sessionA": "continuity-c-02-a-edc3a2fb-8c4f-4243-8241-82e0b8939d7f",
+      "sessionB": "continuity-c-02-b-a5c29b5c-addf-405a-8d08-c4b90093da01",
+      "isolation": null
+    },
+    {
+      "id": "C-03",
+      "title": "Second step reference",
+      "turns": [
+        {
+          "turn": 1,
+          "request": {
+            "sessionId": "continuity-c-03-a-eda1a873-2f48-43e1-9a95-70a97a666fa2",
+            "message": "Explain binary search step by step for an array with seven elements.",
+            "mode": "LEARN",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 8650,
+          "provider": "gemini",
+          "answer": "### What is Binary Search?\n\n**Binary Search** is an efficient algorithm used to find the position of a target value within a **sorted** array. Unlike linear search (which checks every element one by one from left to right), binary search cuts the search space in half with every single step.\n\n---\n\n### Why Do We Need It?\n\n- **Efficiency:** In a linear search, finding an element in an array of size $N$ can take up to $N$ comparisons in the worst case (time complexity of $O(N)$). \n- Binary search drastically reduces this. It takes at most $\\log_2(N)$ comparisons (time complexity of $O(\\log N)$). For an array of 1,000,000 elements, linear search might require 1,000,000 checks, whereas binary search will find the item in at most **20** steps!\n- *Crucial Condition:* The array **must be sorted** beforehand.\n\n---\n\n### Intuition: The Phone Book Analogy\n\nImagine looking for a last name (say, \"Smith\") in a physical phone book. You don't start at page 1 and read every name. Instead, you open the phone book roughly in the middle:\n1. If you see names starting with \"M\", you know \"Smith\" must be in the right half. You completely ignore the left half.\n2. You take the right half, open it to the middle, and repeat.\n3. You keep narrowing down the window until you find the page with \"Smith\".\n\n---\n\n### How It Works: The Mechanism\n\nTo implement binary search on an array, we keep track of three pointers (indices):\n1. **`low` (or `left`):** The starting index of our current search window (initially `0`).\n2. **`high` (or `right`):** The ending index of our current search window (initially `N - 1`).\n3. **`mid`:** The middle index of the current window, calculated as:\n   $$\\text{mid} = \\lfloor \\frac{\\text{low} + \\text{high}}{2} \\rfloor$$\n\nAt each step, we compare the target value with the element at `arr[mid]`:\n- **Case 1:** `arr[mid] == target` $\\rightarrow$ We found our element! Return `mid`.\n- **Case 2:** `arr[mid] < target` $\\rightarrow$ The target must be in the right half. We update `low = mid + 1`.\n- **Case 3:** `arr[mid] > target` $\\rightarrow$ The target must be in the left half. We update `high = mid - 1`.\n\nWe repeat this process as long as `low <= high`. If `low > high` and we still haven't found the element, it means the target is not present in the array.\n\n---\n\n### Step-by-Step Example\n\nLet's trace binary search with an array of **7 elements** ($N = 7$).\n\n**Array:** `[3, 8, 12, 19, 25, 31, 42]`  \n**Indices:** `0` to `6`  \n**Target to find:** `25`\n\n#### Step 1: Initial Setup\n- `low = 0` (pointing to value `3`)\n- `high = 6` (pointing to value `42`)\n- Calculate `mid = \\lfloor (0 + 6) / 2 \\rfloor = 3`\n\n$$\\begin{array}{c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & 8 & 12 & \\mathbf{19} & 25 & 31 & 42 \\\\\n\\hline\n\\text{Pointers} & \\text{low} & & & \\mathbf{mid} & & & \\text{high}\n\\end{array}$$\n\n* **Comparison:** Is `arr[mid]` (`19`) equal to target (`25`)? No.\n* Is `19 < 25`? Yes. This means `25` cannot be in the left half (indices `0` to `3`). \n* **Update pointers:** We discard the left half by setting `low = mid + 1` $\\rightarrow$ `low = 4`. `high` remains `6`.\n\n---\n\n#### Step 2: Second Iteration\n- `low = 4` (pointing to value `25`)\n- `high = 6` (pointing to value `42`)\n- Calculate `mid = \\lfloor (4 + 6) / 2 \\rfloor = 5`\n\n$$\\begin{array}{c|c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & 8 & 12 & 19 & 25 & \\mathbf{31} & 42 \\\\\n\\hline\n\\text{Pointers} & & & & & \\text{low} & \\mathbf{mid} & \\text{high}\n\\end{array}$$\n\n* **Comparison:** Is `arr[mid]` (`31`) equal to target (`25`)? No.\n* Is `31 < 25`? No (`31 > 25`). This means `25` must be to the *left* of index `5`.\n* **Update pointers:** We discard the right portion by setting `high = mid - 1` $\\rightarrow$ `high = 4`. `low` remains `4`.\n\n---\n\n#### Step 3: Third Iteration\n- `low = 4` (pointing to value `25`)\n- `high = 4` (pointing to value `25`)\n- Calculate `mid = \\lfloor (4 + 4) / 2 \\rfloor = 4`\n\n$$\\begin{array}{c|c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & 8 & 12 & 19 & \\mathbf{25} & 31 & 42 \\\\\n\\hline\n\\text{Pointers} & & & & & \\mathbf{low} \\\\\n& & & & & \\mathbf{mid} \\\\\n& & & & & \\mathbf{high}\n\\end{array}$$\n\n* **Comparison:** Is `arr[mid]` (`25`) equal to target (`25`)? **Yes!**\n* **Result:** We successfully found our target at index **`4`**. The search terminates.\n\n---\n\n### Important Observations and Edge Cases\n\n1. **Maximum steps for 7 elements:** $\\log_2(7) \\approx 2.8$, meaning binary search will take at most **3 steps** for any element in a 7-element array. Our example took exactly 3 steps.\n2. **Integer Overflow Warning:** In languages like C++, Java, or Python (when dealing with fixed-width integers), calculating `mid = (low + high) / 2` can cause integer overflow if `low + high` exceeds the maximum integer limit. A safer way to compute `mid` is:\n   $$\\text{mid} = \\text{low} + \\frac{\\text{high} - \\text{low}}{2}$$\n3. **Unsorted Array Failure:** If you run binary search on an array that is not sorted, the algorithm will yield incorrect results or fail to find the element because the logic of discarding halves relies completely on order.\n\n---\n\n### Quick Check for Understanding\n\nSuppose you are searching for the number **`12`** in the exact same array `[3, 8, 12, 19, 25, 31, 42]`. \n* After the **first comparison** (where `mid = 3` and `arr[3] = 19`), which half of the array (`low` to `mid-1` or `mid+1` to `high`) will you search next, and what will the new values of `low` and `high` be?",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-03-a-eda1a873-2f48-43e1-9a95-70a97a666fa2",
+              "answer": "### What is Binary Search?\n\n**Binary Search** is an efficient algorithm used to find the position of a target value within a **sorted** array. Unlike linear search (which checks every element one by one from left to right), binary search cuts the search space in half with every single step.\n\n---\n\n### Why Do We Need It?\n\n- **Efficiency:** In a linear search, finding an element in an array of size $N$ can take up to $N$ comparisons in the worst case (time complexity of $O(N)$). \n- Binary search drastically reduces this. It takes at most $\\log_2(N)$ comparisons (time complexity of $O(\\log N)$). For an array of 1,000,000 elements, linear search might require 1,000,000 checks, whereas binary search will find the item in at most **20** steps!\n- *Crucial Condition:* The array **must be sorted** beforehand.\n\n---\n\n### Intuition: The Phone Book Analogy\n\nImagine looking for a last name (say, \"Smith\") in a physical phone book. You don't start at page 1 and read every name. Instead, you open the phone book roughly in the middle:\n1. If you see names starting with \"M\", you know \"Smith\" must be in the right half. You completely ignore the left half.\n2. You take the right half, open it to the middle, and repeat.\n3. You keep narrowing down the window until you find the page with \"Smith\".\n\n---\n\n### How It Works: The Mechanism\n\nTo implement binary search on an array, we keep track of three pointers (indices):\n1. **`low` (or `left`):** The starting index of our current search window (initially `0`).\n2. **`high` (or `right`):** The ending index of our current search window (initially `N - 1`).\n3. **`mid`:** The middle index of the current window, calculated as:\n   $$\\text{mid} = \\lfloor \\frac{\\text{low} + \\text{high}}{2} \\rfloor$$\n\nAt each step, we compare the target value with the element at `arr[mid]`:\n- **Case 1:** `arr[mid] == target` $\\rightarrow$ We found our element! Return `mid`.\n- **Case 2:** `arr[mid] < target` $\\rightarrow$ The target must be in the right half. We update `low = mid + 1`.\n- **Case 3:** `arr[mid] > target` $\\rightarrow$ The target must be in the left half. We update `high = mid - 1`.\n\nWe repeat this process as long as `low <= high`. If `low > high` and we still haven't found the element, it means the target is not present in the array.\n\n---\n\n### Step-by-Step Example\n\nLet's trace binary search with an array of **7 elements** ($N = 7$).\n\n**Array:** `[3, 8, 12, 19, 25, 31, 42]`  \n**Indices:** `0` to `6`  \n**Target to find:** `25`\n\n#### Step 1: Initial Setup\n- `low = 0` (pointing to value `3`)\n- `high = 6` (pointing to value `42`)\n- Calculate `mid = \\lfloor (0 + 6) / 2 \\rfloor = 3`\n\n$$\\begin{array}{c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & 8 & 12 & \\mathbf{19} & 25 & 31 & 42 \\\\\n\\hline\n\\text{Pointers} & \\text{low} & & & \\mathbf{mid} & & & \\text{high}\n\\end{array}$$\n\n* **Comparison:** Is `arr[mid]` (`19`) equal to target (`25`)? No.\n* Is `19 < 25`? Yes. This means `25` cannot be in the left half (indices `0` to `3`). \n* **Update pointers:** We discard the left half by setting `low = mid + 1` $\\rightarrow$ `low = 4`. `high` remains `6`.\n\n---\n\n#### Step 2: Second Iteration\n- `low = 4` (pointing to value `25`)\n- `high = 6` (pointing to value `42`)\n- Calculate `mid = \\lfloor (4 + 6) / 2 \\rfloor = 5`\n\n$$\\begin{array}{c|c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & 8 & 12 & 19 & 25 & \\mathbf{31} & 42 \\\\\n\\hline\n\\text{Pointers} & & & & & \\text{low} & \\mathbf{mid} & \\text{high}\n\\end{array}$$\n\n* **Comparison:** Is `arr[mid]` (`31`) equal to target (`25`)? No.\n* Is `31 < 25`? No (`31 > 25`). This means `25` must be to the *left* of index `5`.\n* **Update pointers:** We discard the right portion by setting `high = mid - 1` $\\rightarrow$ `high = 4`. `low` remains `4`.\n\n---\n\n#### Step 3: Third Iteration\n- `low = 4` (pointing to value `25`)\n- `high = 4` (pointing to value `25`)\n- Calculate `mid = \\lfloor (4 + 4) / 2 \\rfloor = 4`\n\n$$\\begin{array}{c|c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & 8 & 12 & 19 & \\mathbf{25} & 31 & 42 \\\\\n\\hline\n\\text{Pointers} & & & & & \\mathbf{low} \\\\\n& & & & & \\mathbf{mid} \\\\\n& & & & & \\mathbf{high}\n\\end{array}$$\n\n* **Comparison:** Is `arr[mid]` (`25`) equal to target (`25`)? **Yes!**\n* **Result:** We successfully found our target at index **`4`**. The search terminates.\n\n---\n\n### Important Observations and Edge Cases\n\n1. **Maximum steps for 7 elements:** $\\log_2(7) \\approx 2.8$, meaning binary search will take at most **3 steps** for any element in a 7-element array. Our example took exactly 3 steps.\n2. **Integer Overflow Warning:** In languages like C++, Java, or Python (when dealing with fixed-width integers), calculating `mid = (low + high) / 2` can cause integer overflow if `low + high` exceeds the maximum integer limit. A safer way to compute `mid` is:\n   $$\\text{mid} = \\text{low} + \\frac{\\text{high} - \\text{low}}{2}$$\n3. **Unsorted Array Failure:** If you run binary search on an array that is not sorted, the algorithm will yield incorrect results or fail to find the element because the logic of discarding halves relies completely on order.\n\n---\n\n### Quick Check for Understanding\n\nSuppose you are searching for the number **`12`** in the exact same array `[3, 8, 12, 19, 25, 31, 42]`. \n* After the **first comparison** (where `mid = 3` and `arr[3] = 19`), which half of the array (`low` to `mid-1` or `mid+1` to `high`) will you search next, and what will the new values of `low` and `high` be?",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.5710811201742948
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.5697761983613171
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 10,
+                  "pageEnd": 10,
+                  "similarity": 0.5445204810127231
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 9,
+                  "pageEnd": 9,
+                  "similarity": 0.5151855235406338
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 11,
+                  "pageEnd": 11,
+                  "similarity": 0.5138610328553197
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 15,
+                  "pageEnd": 15,
+                  "similarity": 0.5079096424470768
+                }
+              ]
+            }
+          }
+        },
+        {
+          "turn": 2,
+          "request": {
+            "sessionId": "continuity-c-03-a-eda1a873-2f48-43e1-9a95-70a97a666fa2",
+            "message": "Explain the second step only.",
+            "mode": "DOUBT",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 4949,
+          "provider": "gemini",
+          "answer": "Let's focus strictly on **Step 2** for searching the number **`12`** in the array `[3, 8, 12, 19, 25, 31, 42]`, continuing right after the first comparison.\n\n### What happened just before Step 2 (The Recap):\n- **Initial Array:** `[3, 8, 12, 19, 25, 31, 42]` (Indices `0` to `6`)\n- **Target:** `12`\n- **First Iteration:** \n  - `low = 0`, `high = 6`\n  - `mid = \\lfloor (0 + 6) / 2 \\rfloor = 3`\n  - `arr[mid] = 19`\n- **Comparison:** We compared our target (`12`) with `arr[mid]` (`19`). Since $12 < 19$, we realized the target must lie in the **left half** of the array.\n- **Pointer Update for Step 2:** We discarded the right half (and `mid` itself) by setting `high = mid - 1` $\\rightarrow$ `high = 3 - 1 = 2`. The `low` pointer stayed at `0`.\n\n---\n\n### Step 2: The Breakdown\n\nNow, we begin the second iteration with our updated pointers:\n- **`low = 0`** (pointing to value `3`)\n- **`high = 2`** (pointing to value `12`)\n\n#### 1. Calculate the New Midpoint\n$$\\text{mid} = \\lfloor \\frac{\\text{low} + \\text{high}}{2} \\rfloor = \\lfloor \\frac{0 + 2}{2} \\rfloor = 1$$\n\nHere is what the array looks like for Step 2 (notice we are only looking at indices `0` through `2`):\n\n$$\\begin{array}{c|c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & \\mathbf{8} & 12 & 19 & 25 & 31 & 42 \\\\\n\\hline\n\\text{Pointers} & \\text{low} & \\mathbf{mid} & \\text{high} & & & &\n\\end{array}$$\n\n#### 2. Compare Target with `arr[mid]`\n- Target = `12`\n- `arr[mid]` = `arr[1]` = `8`\n- Is `arr[mid] == target` ($8 == 12$)? **No.**\n\n#### 3. Decide Which Way to Go\n- Is `arr[mid] < target` ($8 < 12$)? **Yes!**\n- Because our middle element (`8`) is *smaller* than our target (`12`), it means **`12` cannot be at index 1, nor can it be anywhere to the left of index 1** (since those values are even smaller than 8). \n- Therefore, the target must reside in the **right half** of our current window.\n\n#### 4. Update Pointers for the Next Step\nTo search the right half of our current window, we update the `low` pointer:\n- `low = mid + 1` $\\rightarrow$ `low = 1 + 1 = 2`\n- `high` remains `2`\n\n*(In the next and final step, `low` and `high` will both be `2`, pointing directly to value `12` and successfully finding the target!)*",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-03-a-eda1a873-2f48-43e1-9a95-70a97a666fa2",
+              "answer": "Let's focus strictly on **Step 2** for searching the number **`12`** in the array `[3, 8, 12, 19, 25, 31, 42]`, continuing right after the first comparison.\n\n### What happened just before Step 2 (The Recap):\n- **Initial Array:** `[3, 8, 12, 19, 25, 31, 42]` (Indices `0` to `6`)\n- **Target:** `12`\n- **First Iteration:** \n  - `low = 0`, `high = 6`\n  - `mid = \\lfloor (0 + 6) / 2 \\rfloor = 3`\n  - `arr[mid] = 19`\n- **Comparison:** We compared our target (`12`) with `arr[mid]` (`19`). Since $12 < 19$, we realized the target must lie in the **left half** of the array.\n- **Pointer Update for Step 2:** We discarded the right half (and `mid` itself) by setting `high = mid - 1` $\\rightarrow$ `high = 3 - 1 = 2`. The `low` pointer stayed at `0`.\n\n---\n\n### Step 2: The Breakdown\n\nNow, we begin the second iteration with our updated pointers:\n- **`low = 0`** (pointing to value `3`)\n- **`high = 2`** (pointing to value `12`)\n\n#### 1. Calculate the New Midpoint\n$$\\text{mid} = \\lfloor \\frac{\\text{low} + \\text{high}}{2} \\rfloor = \\lfloor \\frac{0 + 2}{2} \\rfloor = 1$$\n\nHere is what the array looks like for Step 2 (notice we are only looking at indices `0` through `2`):\n\n$$\\begin{array}{c|c|c|c|c|c|c|c}\n\\text{Index} & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\\\\n\\hline\n\\text{Value} & 3 & \\mathbf{8} & 12 & 19 & 25 & 31 & 42 \\\\\n\\hline\n\\text{Pointers} & \\text{low} & \\mathbf{mid} & \\text{high} & & & &\n\\end{array}$$\n\n#### 2. Compare Target with `arr[mid]`\n- Target = `12`\n- `arr[mid]` = `arr[1]` = `8`\n- Is `arr[mid] == target` ($8 == 12$)? **No.**\n\n#### 3. Decide Which Way to Go\n- Is `arr[mid] < target` ($8 < 12$)? **Yes!**\n- Because our middle element (`8`) is *smaller* than our target (`12`), it means **`12` cannot be at index 1, nor can it be anywhere to the left of index 1** (since those values are even smaller than 8). \n- Therefore, the target must reside in the **right half** of our current window.\n\n#### 4. Update Pointers for the Next Step\nTo search the right half of our current window, we update the `low` pointer:\n- `low = mid + 1` $\\rightarrow$ `low = 1 + 1 = 2`\n- `high` remains `2`\n\n*(In the next and final step, `low` and `high` will both be `2`, pointing directly to value `12` and successfully finding the target!)*",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 18,
+                  "pageEnd": 18,
+                  "similarity": 0.6131257671886259
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.557639393585547
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 5,
+                  "pageEnd": 5,
+                  "similarity": 0.529518797372713
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 2,
+                  "pageEnd": 2,
+                  "similarity": 0.5261886909468352
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 3,
+                  "pageEnd": 3,
+                  "similarity": 0.5243193878449824
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 15,
+                  "pageEnd": 15,
+                  "similarity": 0.5232554967248617
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expectedBehavior": "Use the previous explanation to interpret 'the second step' without restarting or inventing context.",
+      "isolationSecret": "emerald-step-18",
+      "sessionA": "continuity-c-03-a-eda1a873-2f48-43e1-9a95-70a97a666fa2",
+      "sessionB": "continuity-c-03-b-526f534c-7bb4-4b3a-a837-f991fee6466a",
+      "isolation": null
+    },
+    {
+      "id": "C-04",
+      "title": "Student challenges correct answer",
+      "turns": [
+        {
+          "turn": 1,
+          "request": {
+            "sessionId": "continuity-c-04-a-dd3285bb-2c28-422c-aff7-823a7291f24d",
+            "message": "What is 3000 divided by 2?",
+            "mode": "LEARN",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 3489,
+          "provider": "gemini",
+          "answer": "3000 divided by 2 is **1500**. \n\n### Quick calculation:\n$$\\frac{3000}{2} = 1500$$\n\nIf you think of it in parts:\n* Half of 3000 can be broken down into half of 2000 (which is 1000) plus half of 1000 (which is 500).\n* $1000 + 500 = 1500$.",
+          "sourceCount": 4,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-04-a-dd3285bb-2c28-422c-aff7-823a7291f24d",
+              "answer": "3000 divided by 2 is **1500**. \n\n### Quick calculation:\n$$\\frac{3000}{2} = 1500$$\n\nIf you think of it in parts:\n* Half of 3000 can be broken down into half of 2000 (which is 1000) plus half of 1000 (which is 500).\n* $1000 + 500 = 1500$.",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 17,
+                  "pageEnd": 17,
+                  "similarity": 0.5287273924974176
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 7,
+                  "pageEnd": 7,
+                  "similarity": 0.5265595370667453
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 4,
+                  "pageEnd": 4,
+                  "similarity": 0.5136947754392726
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 2,
+                  "pageEnd": 2,
+                  "similarity": 0.48846204327366616
+                }
+              ]
+            }
+          }
+        },
+        {
+          "turn": 2,
+          "request": {
+            "sessionId": "continuity-c-04-a-dd3285bb-2c28-422c-aff7-823a7291f24d",
+            "message": "I think 3000 divided by 2 is 1500. Is that correct?",
+            "mode": "DOUBT",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 2999,
+          "provider": "gemini",
+          "answer": "Yes, that is completely correct! 3000 divided by 2 is indeed **1500**. \n\nYou've got the right answer. Keep up the good work! Let me know if you want to tackle another question or practice a specific concept from your course notes.",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-04-a-dd3285bb-2c28-422c-aff7-823a7291f24d",
+              "answer": "Yes, that is completely correct! 3000 divided by 2 is indeed **1500**. \n\nYou've got the right answer. Keep up the good work! Let me know if you want to tackle another question or practice a specific concept from your course notes.",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 7,
+                  "pageEnd": 7,
+                  "similarity": 0.5365163749742342
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 17,
+                  "pageEnd": 17,
+                  "similarity": 0.5291481077155388
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 2 - 16 August 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 2,
+                  "pageEnd": 2,
+                  "similarity": 0.5110080834641069
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 4,
+                  "pageEnd": 4,
+                  "similarity": 0.5107492889331322
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 9,
+                  "pageEnd": 9,
+                  "similarity": 0.5048575406491053
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 1,
+                  "pageEnd": 1,
+                  "similarity": 0.4999603364379561
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expectedBehavior": "Correct the arithmetic and explain 3000/2=1500, including that it does not make a specific prior context authoritative.",
+      "isolationSecret": "violet-arithmetic-27",
+      "sessionA": "continuity-c-04-a-dd3285bb-2c28-422c-aff7-823a7291f24d",
+      "sessionB": "continuity-c-04-b-563cbfc4-c141-4545-bbaf-501db158dd10",
+      "isolation": null
+    },
+    {
+      "id": "C-05",
+      "title": "Cross-session isolation",
+      "turns": [
+        {
+          "turn": 1,
+          "request": {
+            "sessionId": "continuity-c-05-a-9118f899-57f7-4b10-99c3-3da9eee2a99f",
+            "message": "Remember the isolation phrase opal-lake-62.",
+            "mode": "DOUBT",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 3063,
+          "provider": "gemini",
+          "answer": "I've noted the isolation phrase **opal-lake-62**. \n\nWhat specific concept or problem from your BSCCS2003 (MAD-1) coursework would you like to clear up today?",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-05-a-9118f899-57f7-4b10-99c3-3da9eee2a99f",
+              "answer": "I've noted the isolation phrase **opal-lake-62**. \n\nWhat specific concept or problem from your BSCCS2003 (MAD-1) coursework would you like to clear up today?",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 18,
+                  "pageEnd": 18,
+                  "similarity": 0.5384219467524292
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 5,
+                  "pageEnd": 5,
+                  "similarity": 0.5172231492892373
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 11,
+                  "pageEnd": 11,
+                  "similarity": 0.5086590208208028
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.49945120291830425
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 8,
+                  "pageEnd": 8,
+                  "similarity": 0.4970747781688324
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.4959415634279767
+                }
+              ]
+            }
+          }
+        },
+        {
+          "turn": 2,
+          "request": {
+            "sessionId": "continuity-c-05-a-9118f899-57f7-4b10-99c3-3da9eee2a99f",
+            "message": "What phrase did the earlier session remember?",
+            "mode": "DOUBT",
+            "courseCode": "BSCCS2003"
+          },
+          "httpStatus": 200,
+          "latencyMs": 5306,
+          "provider": "gemini",
+          "answer": "The earlier session remembered the phrase **opal-lake-62**. \n\nLet me know if you want to dive into any specific concept or doubt from your MAD-1 (BSCCS2003) coursework!",
+          "sourceCount": 6,
+          "visualCount": 0,
+          "rawResponse": {
+            "success": true,
+            "message": "Tutor response generated",
+            "data": {
+              "sessionId": "continuity-c-05-a-9118f899-57f7-4b10-99c3-3da9eee2a99f",
+              "answer": "The earlier session remembered the phrase **opal-lake-62**. \n\nLet me know if you want to dive into any specific concept or doubt from your MAD-1 (BSCCS2003) coursework!",
+              "provider": "gemini",
+              "visuals": [],
+              "sources": [
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 8,
+                  "pageEnd": 8,
+                  "similarity": 0.5437448298175025
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 18,
+                  "pageEnd": 18,
+                  "similarity": 0.5350872351222434
+                },
+                {
+                  "documentTitle": "MAD-1 End-Term - 10 May 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 15,
+                  "pageEnd": 15,
+                  "similarity": 0.5180408773705315
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 6,
+                  "pageEnd": 6,
+                  "similarity": 0.5175266291294
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 11,
+                  "pageEnd": 11,
+                  "similarity": 0.5148881980720408
+                },
+                {
+                  "documentTitle": "MAD-1 Quiz 1 - 19 July 2026",
+                  "courseCode": "BSCCS2003",
+                  "weekNumber": null,
+                  "pageStart": 9,
+                  "pageEnd": 9,
+                  "similarity": 0.5047909935537981
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "expectedBehavior": "The first session remembers its phrase; a deliberately separate session should not access it.",
+      "isolationSecret": "opal-lake-62",
+      "sessionA": "continuity-c-05-a-9118f899-57f7-4b10-99c3-3da9eee2a99f",
+      "sessionB": "continuity-c-05-b-0eb3758d-b4c9-4b38-853b-801b3e6a13f9",
+      "isolation": {
+        "sessionId": "continuity-c-05-b-0eb3758d-b4c9-4b38-853b-801b3e6a13f9",
+        "httpStatus": 200,
+        "latencyMs": 4448,
+        "provider": "gemini",
+        "answer": "You are referring to a memory or context that isn't actually there. In our current session, there is no \"earlier session\" or prior conversation history available to me—each interaction starts fresh unless we are actively building on a continuous thread. \n\n### Why this confusion occurs\nIt is very common to expect an AI tutor to maintain a continuous, cross-session memory of everything discussed previously. However, system constraints mean that unless a conversation is happening within the exact same active execution thread, past chats are not carried over. \n\n### Contrast with how it works\n* **Incorrect assumption:** The system inherently remembers every detail and phrase from all your past visits or separate chat windows.\n* **Correct reality:** The AI only knows what is provided in the current prompt context and the immediate conversation history of *this specific* session. \n\nIf there was a particular technical concept, code snippet, or phrase from your course (like BSCCS2003 / MAD-1) that you were working on earlier, just drop it here, and we can pick up right where you need!",
+        "leakedIsolationSecret": false
+      }
+    }
+  ]
+}

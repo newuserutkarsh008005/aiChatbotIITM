@@ -1,0 +1,1337 @@
+{
+  "generatedAt": "2026-12-09T07:48:44.091Z",
+  "cutoff": 0.48,
+  "queryCount": 15,
+  "executedCount": 15,
+  "precisionAt6": 0.45555555555555555,
+  "precisionAt3": 0.5555555555555555,
+  "noRelevantQueryCount": 5,
+  "results": [
+    {
+      "id": "R-01",
+      "query": "What does a Flask route decorator do?",
+      "courseCode": "BSCCS2003",
+      "topic": "Flask routing",
+      "relevantTerms": [
+        "flask",
+        "route",
+        "decorator",
+        "url"
+      ],
+      "executed": true,
+      "latencyMs": 4570,
+      "chunks": [
+        {
+          "chunkId": "cmxf3q1xb0011suz4pqm7ltw0",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.6641349812281965,
+          "relevant": true,
+          "contentExcerpt": "Question Question 9: Consider the following Python Flask code. Select all that apply. A.  B. Correct C.  D. Correct"
+        },
+        {
+          "chunkId": "cmxf3q1c1000zsuz4hi7pfsc1",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.66015371048222,
+          "relevant": true,
+          "contentExcerpt": "Question Question 8: Consider the following Python flask code. A. Admin Panel Correct B. User: admin C. 404 Error D. Internal Server Error"
+        },
+        {
+          "chunkId": "cmxf3wu4t003psuz4wpsyzs2r",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "similarity": 0.6542256715597712,
+          "relevant": true,
+          "contentExcerpt": "Question Question 7: Consider the following Python Flask code. Select all that apply. A. Correct B. quizspacee.com C. Correct D. E Correct"
+        },
+        {
+          "chunkId": "cmxf3q03o000vsuz4djzyle7f",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "similarity": 0.6317647788732861,
+          "relevant": true,
+          "contentExcerpt": "Question Question 6: Consider the following Python flask code. A. 55 B. 52 C. 10 D. TypeError"
+        },
+        {
+          "chunkId": "cmxf3us2p0029suz468dpmvkf",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.6263211189163914,
+          "relevant": true,
+          "contentExcerpt": "Question Question 11: Consider the following Flask app code. The above flask app is running on \"http://127.0.0.1:5000\". Which of the following commands will return a runtime error? Select all that apply."
+        },
+        {
+          "chunkId": "cmxf3uqxx0025suz4omeo4ryg",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.6124124426016796,
+          "relevant": true,
+          "contentExcerpt": "Question Question 8: In the context of asynchronous updates, which of the following statements is correct? A. Sends a PUT request to update data using form format. B. Sends a PUT request using JSON encoding. C. Sends a GET request to retrieve user information. D. Sends a DELETE request to remove user data.\n\nQuestion Question 9: Consider the following Flask RESTful API code. A. It updates a web pag"
+        }
+      ],
+      "precisionAt6": 1,
+      "precisionAt3": 1,
+      "relevantRetrieved": 6,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 0,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-02",
+      "query": "Explain SSR and CSR",
+      "courseCode": "BSCCS2003",
+      "topic": "Server-side vs client-side rendering",
+      "relevantTerms": [
+        "server-side",
+        "client-side",
+        "SSR",
+        "CSR",
+        "browser",
+        "HTML"
+      ],
+      "executed": true,
+      "latencyMs": 967,
+      "chunks": [
+        {
+          "chunkId": "cmxf3un1l001zsuz4k3miney3",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "similarity": 0.634153735163631,
+          "relevant": true,
+          "contentExcerpt": "Question Question 2: Consider the following models: Course and Enrollment corresponding to tables course and enrollment in SQLite database. Based on the model schemas, what relationship do the classes Course and Enrollment share? A. Many-to-Many B. One-to-Many C. One-to-One D. The tables are not at all related\n\nQuestion Question 3: Which of the following statements is correct?\nStatement 1: In Serv"
+        },
+        {
+          "chunkId": "cmxf3x1op004fsuz4q2wrt383",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "similarity": 0.5316630599548156,
+          "relevant": false,
+          "contentExcerpt": "Question Question 25: Select all that apply. A.  B.  C.  D."
+        },
+        {
+          "chunkId": "cmxf3wy6l0043suz4l5xhe2wm",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "similarity": 0.5016856913890396,
+          "relevant": true,
+          "contentExcerpt": "Question 17: Which of the following statements are correct for the statements below? Statement 1: Accessing the URL: http://127.0.0.1:5000 directly in the browser makes a POST request. Statement 2: Clicking on the Submit button will invoke the GET request method. A. Both statements are correct. B. Both statements are incorrect. C. Statement 1 is incorrect, but statement 2 is correct. D. Statement "
+        },
+        {
+          "chunkId": "cmxf3uslk002bsuz4pb4uvxre",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "similarity": 0.4951387508940446,
+          "relevant": true,
+          "contentExcerpt": "Question Question 12: Which of the following statements is/are true about Document Object Model (DOM)? Select all that apply. A. It is the programming interface for web documents. B. It is the abstract model of the document. C. Its structure is rigid and cannot be changed once created. D. It can only be manipulated with the help of JavaScript.\n\nQuestion Question 13: An e-commerce web application s"
+        },
+        {
+          "chunkId": "cmxf3pzio000tsuz42cjnhb3i",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "similarity": 0.49373143006198295,
+          "relevant": false,
+          "contentExcerpt": "Question Question 4: A web server has an outgoing bandwidth of 6 Gbps, and each client requires 2 Mbps. What is the maximum number of concurrent requests allowed? (Use: 1KB= 1000Bytes, 1MB=1000KB and so on.) A. 3 B. 30 C. 3000 D. 300\n\nQuestion Question 5: Consider the following Flask code. File name: app.py A. Result: 42 B. Result: 13 C. Result: 7 D. Result: 12"
+        },
+        {
+          "chunkId": "cmxf3wv8e003tsuz46oklupfq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.4899918590944302,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the Flask SQLAlchemy data model. A. 1 B. 2 C. 3 D. 4\n\nQuestion Question 10: You write an algorithm to sort N numbers (stored in an array a[0] to a[N-1]) as follows:\nAlgorithm steps:\ni. Search through the list of numbers to find the lowest number - say it is position \"i\"\nii. Move a[i-1] to a[i], a[i-2] to a[i-1] etc, till a[0] to a[1]\niii. Place the original a[i] in po"
+        }
+      ],
+      "precisionAt6": 0.5,
+      "precisionAt3": 0.6666666666666666,
+      "relevantRetrieved": 3,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 3,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-03",
+      "query": "How many bits encode 26 lower-case letters?",
+      "courseCode": "BSCCS2003",
+      "topic": "Fixed-length encoding",
+      "relevantTerms": [
+        "lower",
+        "26",
+        "bits",
+        "alphabet",
+        "encode"
+      ],
+      "executed": true,
+      "latencyMs": 1127,
+      "chunks": [
+        {
+          "chunkId": "cmxf3q36v0015suz4cha63a60",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "similarity": 0.82123862157225,
+          "relevant": true,
+          "contentExcerpt": "Question Question 12: Suppose you have a document which contains only lower case alphabets. How many bits are required to encode a character such that the size of the document is minimum? ( The document contains all lower case alphabets. Code for each alphabet should be of the same length )"
+        },
+        {
+          "chunkId": "cmxf3x13d004dsuz4mw1n5lwq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "similarity": 0.5470595750523206,
+          "relevant": true,
+          "contentExcerpt": "Question Question 24: A magnetic disk can spin only in one direction with a constant speed of 5000rpm. What is the maximum delay(worst-case latency) before data transfer starts (in milliseconds)?"
+        },
+        {
+          "chunkId": "cmxf3pzio000tsuz42cjnhb3i",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "similarity": 0.5408911243352867,
+          "relevant": true,
+          "contentExcerpt": "Question Question 4: A web server has an outgoing bandwidth of 6 Gbps, and each client requires 2 Mbps. What is the maximum number of concurrent requests allowed? (Use: 1KB= 1000Bytes, 1MB=1000KB and so on.) A. 3 B. 30 C. 3000 D. 300\n\nQuestion Question 5: Consider the following Flask code. File name: app.py A. Result: 42 B. Result: 13 C. Result: 7 D. Result: 12"
+        },
+        {
+          "chunkId": "cmxf3url10027suz41h9hy2su",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.5079593410976065,
+          "relevant": true,
+          "contentExcerpt": "Question Question 10: A magnetic disk can spin only in one direction with a constant speed of 6000rpm. What is the maximum delay (worst-case latency) before data transfer starts (in milliseconds)?"
+        },
+        {
+          "chunkId": "cmxf3x1op004fsuz4q2wrt383",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "similarity": 0.5036545191543081,
+          "relevant": true,
+          "contentExcerpt": "Question Question 25: Select all that apply. A.  B.  C.  D."
+        },
+        {
+          "chunkId": "cmxf3wv8e003tsuz46oklupfq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.4989033585377334,
+          "relevant": true,
+          "contentExcerpt": "Question Question 9: Consider the Flask SQLAlchemy data model. A. 1 B. 2 C. 3 D. 4\n\nQuestion Question 10: You write an algorithm to sort N numbers (stored in an array a[0] to a[N-1]) as follows:\nAlgorithm steps:\ni. Search through the list of numbers to find the lowest number - say it is position \"i\"\nii. Move a[i-1] to a[i], a[i-2] to a[i-1] etc, till a[0] to a[1]\niii. Place the original a[i] in po"
+        }
+      ],
+      "precisionAt6": 1,
+      "precisionAt3": 1,
+      "relevantRetrieved": 6,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 0,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-04",
+      "query": "How is bandwidth converted to maximum clients?",
+      "courseCode": "BSCCS2003",
+      "topic": "Bandwidth",
+      "relevantTerms": [
+        "bandwidth",
+        "Gbps",
+        "Mbps",
+        "client",
+        "concurrent"
+      ],
+      "executed": true,
+      "latencyMs": 729,
+      "chunks": [
+        {
+          "chunkId": "cmxf3pzio000tsuz42cjnhb3i",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "similarity": 0.6448246127381835,
+          "relevant": true,
+          "contentExcerpt": "Question Question 4: A web server has an outgoing bandwidth of 6 Gbps, and each client requires 2 Mbps. What is the maximum number of concurrent requests allowed? (Use: 1KB= 1000Bytes, 1MB=1000KB and so on.) A. 3 B. 30 C. 3000 D. 300\n\nQuestion Question 5: Consider the following Flask code. File name: app.py A. Result: 42 B. Result: 13 C. Result: 7 D. Result: 12"
+        },
+        {
+          "chunkId": "cmxf3wvsn003vsuz44g0dlvq0",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.6042584952727885,
+          "relevant": true,
+          "contentExcerpt": "Question Question 11: Consider the following graph that represents the variation in bandwidth of a network for an entire day (24 hours). Three users were connected to the network at three different times of the day. What is the total data consumed in GigaBytes by all the users in 24 hrs? A. 547.2 GB B. 12 GB C. 43.2 GB D. 345.6 GB"
+        },
+        {
+          "chunkId": "cmxf3x13d004dsuz4mw1n5lwq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "similarity": 0.544501207125956,
+          "relevant": false,
+          "contentExcerpt": "Question Question 24: A magnetic disk can spin only in one direction with a constant speed of 5000rpm. What is the maximum delay(worst-case latency) before data transfer starts (in milliseconds)?"
+        },
+        {
+          "chunkId": "cmxf3url10027suz41h9hy2su",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.5340713656187961,
+          "relevant": false,
+          "contentExcerpt": "Question Question 10: A magnetic disk can spin only in one direction with a constant speed of 6000rpm. What is the maximum delay (worst-case latency) before data transfer starts (in milliseconds)?"
+        },
+        {
+          "chunkId": "cmxf3q2mq0013suz4j0j7w5ox",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "similarity": 0.5335533860281391,
+          "relevant": true,
+          "contentExcerpt": "Question Question 10: Consider the following Python Jinja2 template code. Select all that apply. A. python main.py MAD1 MAD2 MAD1_ Project MAD2_ Project B. python main.py MAD1 MAD2 MAD1_Project MAD2_Project Correct C. python main.py \"MAD1 MAD2 MAD1_Project MAD2_Project\" D. python main.py MAD1 MAD2 \"MAD1_Project\" \"MAD2_Project\" Correct\n\nQuestion Question 11: Suppose a client machine C is communicat"
+        },
+        {
+          "chunkId": "cmxf3q36v0015suz4cha63a60",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "similarity": 0.5278789842563301,
+          "relevant": false,
+          "contentExcerpt": "Question Question 12: Suppose you have a document which contains only lower case alphabets. How many bits are required to encode a character such that the size of the document is minimum? ( The document contains all lower case alphabets. Code for each alphabet should be of the same length )"
+        }
+      ],
+      "precisionAt6": 0.5,
+      "precisionAt3": 0.6666666666666666,
+      "relevantRetrieved": 3,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 3,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-05",
+      "query": "What does primary_key=True do in SQLAlchemy?",
+      "courseCode": "BSCCS2003",
+      "topic": "SQLAlchemy",
+      "relevantTerms": [
+        "primary",
+        "key",
+        "SQLAlchemy",
+        "row",
+        "table"
+      ],
+      "executed": true,
+      "latencyMs": 970,
+      "chunks": [
+        {
+          "chunkId": "cmxf3wt0q003lsuz4zcye18oq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "similarity": 0.8504897067632425,
+          "relevant": true,
+          "contentExcerpt": "Question Question 4: What is the purpose of the primary_key=True attribute in a SQLAlchemy model? A. It allows duplicate values in the column B. It uniquely identifies each row in the table C. It automatically creates foreign key relationships D. It makes the column optional"
+        },
+        {
+          "chunkId": "cmxf3ulr5001xsuz4ogoklf3r",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "similarity": 0.6165251325836776,
+          "relevant": true,
+          "contentExcerpt": "Question Question 1: Consider the Flask SQLAlchemy data model. What is the output after the following Python code is executed ? (Assume all entries are successfully committed to the database) A. 4 B. 3 C. 2 D. 1"
+        },
+        {
+          "chunkId": "cmxf3wv8e003tsuz46oklupfq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.5515927516517976,
+          "relevant": true,
+          "contentExcerpt": "Question Question 9: Consider the Flask SQLAlchemy data model. A. 1 B. 2 C. 3 D. 4\n\nQuestion Question 10: You write an algorithm to sort N numbers (stored in an array a[0] to a[N-1]) as follows:\nAlgorithm steps:\ni. Search through the list of numbers to find the lowest number - say it is position \"i\"\nii. Move a[i-1] to a[i], a[i-2] to a[i-1] etc, till a[0] to a[1]\niii. Place the original a[i] in po"
+        },
+        {
+          "chunkId": "cmxf3wwc6003xsuz45m98qkd5",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.5088766546340058,
+          "relevant": false,
+          "contentExcerpt": "Question Question 12: Consider the following Python Jinja2 template code. A. python main.py MAD1 MAD2 MAD1 Project MAD2 Project B. python main.py MAD1 MAD2 MAD1_Project MAD2_Project C. python main.py \"MAD1 MAD2 MAD1 Project MAD2 Project\" D. python main.py MAD1 MAD2 \"MAD1 Project\" \"MAD2 Project\"\n\nQuestion Question 13: Which of the following is the correct flask_login code snippet to register a user"
+        },
+        {
+          "chunkId": "cmxf3wu4t003psuz4wpsyzs2r",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "similarity": 0.5034742875709173,
+          "relevant": false,
+          "contentExcerpt": "Question Question 7: Consider the following Python Flask code. Select all that apply. A. Correct B. quizspacee.com C. Correct D. E Correct"
+        },
+        {
+          "chunkId": "cmxf3q1xb0011suz4pqm7ltw0",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.4977527545096152,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the following Python Flask code. Select all that apply. A.  B. Correct C.  D. Correct"
+        }
+      ],
+      "precisionAt6": 0.5,
+      "precisionAt3": 1,
+      "relevantRetrieved": 3,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 3,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-06",
+      "query": "How does binary search work?",
+      "courseCode": "BSCCS2003",
+      "topic": "Binary search",
+      "relevantTerms": [
+        "binary search",
+        "sorted",
+        "middle",
+        "log"
+      ],
+      "executed": true,
+      "latencyMs": 999,
+      "chunks": [
+        {
+          "chunkId": "cmxf3q36v0015suz4cha63a60",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "similarity": 0.5220291298396541,
+          "relevant": false,
+          "contentExcerpt": "Question Question 12: Suppose you have a document which contains only lower case alphabets. How many bits are required to encode a character such that the size of the document is minimum? ( The document contains all lower case alphabets. Code for each alphabet should be of the same length )"
+        },
+        {
+          "chunkId": "cmxf3wv8e003tsuz46oklupfq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.506794904501597,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the Flask SQLAlchemy data model. A. 1 B. 2 C. 3 D. 4\n\nQuestion Question 10: You write an algorithm to sort N numbers (stored in an array a[0] to a[N-1]) as follows:\nAlgorithm steps:\ni. Search through the list of numbers to find the lowest number - say it is position \"i\"\nii. Move a[i-1] to a[i], a[i-2] to a[i-1] etc, till a[0] to a[1]\niii. Place the original a[i] in po"
+        },
+        {
+          "chunkId": "cmxf3q0qx000xsuz4yg9th8o7",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.4905262783681892,
+          "relevant": false,
+          "contentExcerpt": "Question Question 7: Consider the following Python code."
+        },
+        {
+          "chunkId": "cmxf3x13d004dsuz4mw1n5lwq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "similarity": 0.47750450596464966,
+          "relevant": false,
+          "contentExcerpt": "Question Question 24: A magnetic disk can spin only in one direction with a constant speed of 5000rpm. What is the maximum delay(worst-case latency) before data transfer starts (in milliseconds)?"
+        },
+        {
+          "chunkId": "cmxf3wzyl0049suz43gnp91xc",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "similarity": 0.4741594250526564,
+          "relevant": false,
+          "contentExcerpt": "Question Question 21: Consider the following HTML templates and Python Flask code. A. ====== 1 passed, 1 deselected in 0.02s ========= B. ====== 1 passed, 2 deselected in 0.02s ========= C. ====== 1 failed, 1 deselected in 0.02s ========= D. ====== 1 failed, 2 deselected in 0.02s ========="
+        },
+        {
+          "chunkId": "cmxf3url10027suz41h9hy2su",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.47146146866395433,
+          "relevant": false,
+          "contentExcerpt": "Question Question 10: A magnetic disk can spin only in one direction with a constant speed of 6000rpm. What is the maximum delay (worst-case latency) before data transfer starts (in milliseconds)?"
+        }
+      ],
+      "precisionAt6": 0,
+      "precisionAt3": 0,
+      "relevantRetrieved": 0,
+      "cutoffRetained": 3,
+      "cutoffFalsePositiveRisk": 3,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-07",
+      "query": "What is a magnetic disk rotational delay?",
+      "courseCode": "BSCCS2003",
+      "topic": "Disk latency",
+      "relevantTerms": [
+        "disk",
+        "rpm",
+        "rotation",
+        "latency",
+        "6000"
+      ],
+      "executed": true,
+      "latencyMs": 1639,
+      "chunks": [
+        {
+          "chunkId": "cmxf3x13d004dsuz4mw1n5lwq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 17,
+          "pageEnd": 17,
+          "similarity": 0.8034416861500056,
+          "relevant": true,
+          "contentExcerpt": "Question Question 24: A magnetic disk can spin only in one direction with a constant speed of 5000rpm. What is the maximum delay(worst-case latency) before data transfer starts (in milliseconds)?"
+        },
+        {
+          "chunkId": "cmxf3url10027suz41h9hy2su",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.7977415955104689,
+          "relevant": true,
+          "contentExcerpt": "Question Question 10: A magnetic disk can spin only in one direction with a constant speed of 6000rpm. What is the maximum delay (worst-case latency) before data transfer starts (in milliseconds)?"
+        },
+        {
+          "chunkId": "cmxf3q2mq0013suz4j0j7w5ox",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "similarity": 0.4896262063452106,
+          "relevant": false,
+          "contentExcerpt": "Question Question 10: Consider the following Python Jinja2 template code. Select all that apply. A. python main.py MAD1 MAD2 MAD1_ Project MAD2_ Project B. python main.py MAD1 MAD2 MAD1_Project MAD2_Project Correct C. python main.py \"MAD1 MAD2 MAD1_Project MAD2_Project\" D. python main.py MAD1 MAD2 \"MAD1_Project\" \"MAD2_Project\" Correct\n\nQuestion Question 11: Suppose a client machine C is communicat"
+        },
+        {
+          "chunkId": "cmxf3wvsn003vsuz44g0dlvq0",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.483057519189076,
+          "relevant": false,
+          "contentExcerpt": "Question Question 11: Consider the following graph that represents the variation in bandwidth of a network for an entire day (24 hours). Three users were connected to the network at three different times of the day. What is the total data consumed in GigaBytes by all the users in 24 hrs? A. 547.2 GB B. 12 GB C. 43.2 GB D. 345.6 GB"
+        },
+        {
+          "chunkId": "cmxf3pzio000tsuz42cjnhb3i",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "similarity": 0.4764496153838802,
+          "relevant": false,
+          "contentExcerpt": "Question Question 4: A web server has an outgoing bandwidth of 6 Gbps, and each client requires 2 Mbps. What is the maximum number of concurrent requests allowed? (Use: 1KB= 1000Bytes, 1MB=1000KB and so on.) A. 3 B. 30 C. 3000 D. 300\n\nQuestion Question 5: Consider the following Flask code. File name: app.py A. Result: 42 B. Result: 13 C. Result: 7 D. Result: 12"
+        },
+        {
+          "chunkId": "cmxf3wv8e003tsuz46oklupfq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.4748772044329588,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the Flask SQLAlchemy data model. A. 1 B. 2 C. 3 D. 4\n\nQuestion Question 10: You write an algorithm to sort N numbers (stored in an array a[0] to a[N-1]) as follows:\nAlgorithm steps:\ni. Search through the list of numbers to find the lowest number - say it is position \"i\"\nii. Move a[i-1] to a[i], a[i-2] to a[i-1] etc, till a[0] to a[1]\niii. Place the original a[i] in po"
+        }
+      ],
+      "precisionAt6": 0.3333333333333333,
+      "precisionAt3": 0.6666666666666666,
+      "relevantRetrieved": 2,
+      "cutoffRetained": 4,
+      "cutoffFalsePositiveRisk": 2,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-08",
+      "query": "What is curl used for in a POST request?",
+      "courseCode": "BSCCS2003",
+      "topic": "Curl",
+      "relevantTerms": [
+        "curl",
+        "POST",
+        "form",
+        "json",
+        "data"
+      ],
+      "executed": true,
+      "latencyMs": 744,
+      "chunks": [
+        {
+          "chunkId": "cmxf3wxkz0041suz4kyvlzyr3",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "similarity": 0.7863437618215867,
+          "relevant": true,
+          "contentExcerpt": "Question 16: What does the following curl command do? A. Sends a POST request to retrieve authentication data. B. Sends a POST request to send form data. C. Sends a POST request to send JSON data. D. Sends a POST request to retrieve user credentials."
+        },
+        {
+          "chunkId": "cmxf3wy6l0043suz4l5xhe2wm",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "similarity": 0.5925036341370964,
+          "relevant": true,
+          "contentExcerpt": "Question 17: Which of the following statements are correct for the statements below? Statement 1: Accessing the URL: http://127.0.0.1:5000 directly in the browser makes a POST request. Statement 2: Clicking on the Submit button will invoke the GET request method. A. Both statements are correct. B. Both statements are incorrect. C. Statement 1 is incorrect, but statement 2 is correct. D. Statement "
+        },
+        {
+          "chunkId": "cmxf3uqxx0025suz4omeo4ryg",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.5527430758228105,
+          "relevant": true,
+          "contentExcerpt": "Question Question 8: In the context of asynchronous updates, which of the following statements is correct? A. Sends a PUT request to update data using form format. B. Sends a PUT request using JSON encoding. C. Sends a GET request to retrieve user information. D. Sends a DELETE request to remove user data.\n\nQuestion Question 9: Consider the following Flask RESTful API code. A. It updates a web pag"
+        },
+        {
+          "chunkId": "cmxf3pyz7000rsuz4n2fcaqkm",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "similarity": 0.5305494561555882,
+          "relevant": true,
+          "contentExcerpt": "Question Question 3: Consider the following HTML and Python flask code. Assume that the Flask app is running at http://127.0.0.1:5000. Based on the above data, answer the given subquestions. What will be the rendered output for the following input in the form?"
+        },
+        {
+          "chunkId": "cmxf3us2p0029suz468dpmvkf",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.5263445812360136,
+          "relevant": false,
+          "contentExcerpt": "Question Question 11: Consider the following Flask app code. The above flask app is running on \"http://127.0.0.1:5000\". Which of the following commands will return a runtime error? Select all that apply."
+        },
+        {
+          "chunkId": "cmxf3q1xb0011suz4pqm7ltw0",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.4981792458632879,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the following Python Flask code. Select all that apply. A.  B. Correct C.  D. Correct"
+        }
+      ],
+      "precisionAt6": 0.6666666666666666,
+      "precisionAt3": 1,
+      "relevantRetrieved": 4,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 2,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-09",
+      "query": "What is the relationship between Course and Enrollment?",
+      "courseCode": "BSCCS2003",
+      "topic": "Database relationships",
+      "relevantTerms": [
+        "Course",
+        "Enrollment",
+        "relationship",
+        "foreign",
+        "many"
+      ],
+      "executed": true,
+      "latencyMs": 745,
+      "chunks": [
+        {
+          "chunkId": "cmxf3un1l001zsuz4k3miney3",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "similarity": 0.6508118786083474,
+          "relevant": true,
+          "contentExcerpt": "Question Question 2: Consider the following models: Course and Enrollment corresponding to tables course and enrollment in SQLite database. Based on the model schemas, what relationship do the classes Course and Enrollment share? A. Many-to-Many B. One-to-Many C. One-to-One D. The tables are not at all related\n\nQuestion Question 3: Which of the following statements is correct?\nStatement 1: In Serv"
+        },
+        {
+          "chunkId": "cmxf3ulr5001xsuz4ogoklf3r",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "similarity": 0.5070217275289713,
+          "relevant": false,
+          "contentExcerpt": "Question Question 1: Consider the Flask SQLAlchemy data model. What is the output after the following Python code is executed ? (Assume all entries are successfully committed to the database) A. 4 B. 3 C. 2 D. 1"
+        },
+        {
+          "chunkId": "cmxf3q3s00017suz47fmnctzn",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "similarity": 0.5028102737190061,
+          "relevant": false,
+          "contentExcerpt": "Question Question 13: Which of the following students is classified as \"Pass\" by the template? A. Alice B. Bob C. Kittu D. Carol"
+        },
+        {
+          "chunkId": "cmxf3wt0q003lsuz4zcye18oq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "similarity": 0.4953583603345231,
+          "relevant": true,
+          "contentExcerpt": "Question Question 4: What is the purpose of the primary_key=True attribute in a SQLAlchemy model? A. It allows duplicate values in the column B. It uniquely identifies each row in the table C. It automatically creates foreign key relationships D. It makes the column optional"
+        },
+        {
+          "chunkId": "cmxf3pxv8000psuz44nl2534d",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 1,
+          "pageEnd": 1,
+          "similarity": 0.48924053596554995,
+          "relevant": false,
+          "contentExcerpt": "Question Question 1: Which of the following pairs correctly identifies one block-level element and one inline element? A.  B.  C.  D."
+        },
+        {
+          "chunkId": "cmxf3wvsn003vsuz44g0dlvq0",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.4892024365796541,
+          "relevant": false,
+          "contentExcerpt": "Question Question 11: Consider the following graph that represents the variation in bandwidth of a network for an entire day (24 hours). Three users were connected to the network at three different times of the day. What is the total data consumed in GigaBytes by all the users in 24 hrs? A. 547.2 GB B. 12 GB C. 43.2 GB D. 345.6 GB"
+        }
+      ],
+      "precisionAt6": 0.3333333333333333,
+      "precisionAt3": 0.3333333333333333,
+      "relevantRetrieved": 2,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 4,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-10",
+      "query": "Explain HTML form submit and GET versus POST",
+      "courseCode": "BSCCS2003",
+      "topic": "HTML forms",
+      "relevantTerms": [
+        "HTML",
+        "form",
+        "GET",
+        "POST",
+        "submit"
+      ],
+      "executed": true,
+      "latencyMs": 708,
+      "chunks": [
+        {
+          "chunkId": "cmxf3wy6l0043suz4l5xhe2wm",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "similarity": 0.681624576653855,
+          "relevant": true,
+          "contentExcerpt": "Question 17: Which of the following statements are correct for the statements below? Statement 1: Accessing the URL: http://127.0.0.1:5000 directly in the browser makes a POST request. Statement 2: Clicking on the Submit button will invoke the GET request method. A. Both statements are correct. B. Both statements are incorrect. C. Statement 1 is incorrect, but statement 2 is correct. D. Statement "
+        },
+        {
+          "chunkId": "cmxf3wytt0045suz4h5xt9tk2",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 12,
+          "pageEnd": 12,
+          "similarity": 0.6415052992214918,
+          "relevant": true,
+          "contentExcerpt": "Question 18: Which of the following statements are true in the context of HTML forms? Select all that apply. A."
+        },
+        {
+          "chunkId": "cmxf3wxkz0041suz4kyvlzyr3",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 10,
+          "pageEnd": 10,
+          "similarity": 0.6027179307147307,
+          "relevant": true,
+          "contentExcerpt": "Question 16: What does the following curl command do? A. Sends a POST request to retrieve authentication data. B. Sends a POST request to send form data. C. Sends a POST request to send JSON data. D. Sends a POST request to retrieve user credentials."
+        },
+        {
+          "chunkId": "cmxf3pyz7000rsuz4n2fcaqkm",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "similarity": 0.5833220512816606,
+          "relevant": true,
+          "contentExcerpt": "Question Question 3: Consider the following HTML and Python flask code. Assume that the Flask app is running at http://127.0.0.1:5000. Based on the above data, answer the given subquestions. What will be the rendered output for the following input in the form?"
+        },
+        {
+          "chunkId": "cmxf3uqxx0025suz4omeo4ryg",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.5431195226695242,
+          "relevant": true,
+          "contentExcerpt": "Question Question 8: In the context of asynchronous updates, which of the following statements is correct? A. Sends a PUT request to update data using form format. B. Sends a PUT request using JSON encoding. C. Sends a GET request to retrieve user information. D. Sends a DELETE request to remove user data.\n\nQuestion Question 9: Consider the following Flask RESTful API code. A. It updates a web pag"
+        },
+        {
+          "chunkId": "cmxf3wzyl0049suz43gnp91xc",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "similarity": 0.5320584110668715,
+          "relevant": true,
+          "contentExcerpt": "Question Question 21: Consider the following HTML templates and Python Flask code. A. ====== 1 passed, 1 deselected in 0.02s ========= B. ====== 1 passed, 2 deselected in 0.02s ========= C. ====== 1 failed, 1 deselected in 0.02s ========= D. ====== 1 failed, 2 deselected in 0.02s ========="
+        }
+      ],
+      "precisionAt6": 1,
+      "precisionAt3": 1,
+      "relevantRetrieved": 6,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 0,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-11",
+      "query": "My coffee machine broke, explain why?",
+      "courseCode": "BSCCS2003",
+      "topic": "No relevant note",
+      "relevantTerms": [
+        "coffee",
+        "machine"
+      ],
+      "executed": true,
+      "latencyMs": 723,
+      "chunks": [
+        {
+          "chunkId": "cmxf3wzyl0049suz43gnp91xc",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "similarity": 0.5088645174350287,
+          "relevant": false,
+          "contentExcerpt": "Question Question 21: Consider the following HTML templates and Python Flask code. A. ====== 1 passed, 1 deselected in 0.02s ========= B. ====== 1 passed, 2 deselected in 0.02s ========= C. ====== 1 failed, 1 deselected in 0.02s ========= D. ====== 1 failed, 2 deselected in 0.02s ========="
+        },
+        {
+          "chunkId": "cmxf3q1c1000zsuz4hi7pfsc1",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.4864838080541387,
+          "relevant": false,
+          "contentExcerpt": "Question Question 8: Consider the following Python flask code. A. Admin Panel Correct B. User: admin C. 404 Error D. Internal Server Error"
+        },
+        {
+          "chunkId": "cmxf3x1op004fsuz4q2wrt383",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "similarity": 0.4850045362214127,
+          "relevant": false,
+          "contentExcerpt": "Question Question 25: Select all that apply. A.  B.  C.  D."
+        },
+        {
+          "chunkId": "cmxf3un1l001zsuz4k3miney3",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "similarity": 0.4711466383141141,
+          "relevant": false,
+          "contentExcerpt": "Question Question 2: Consider the following models: Course and Enrollment corresponding to tables course and enrollment in SQLite database. Based on the model schemas, what relationship do the classes Course and Enrollment share? A. Many-to-Many B. One-to-Many C. One-to-One D. The tables are not at all related\n\nQuestion Question 3: Which of the following statements is correct?\nStatement 1: In Serv"
+        },
+        {
+          "chunkId": "cmxf3us2p0029suz468dpmvkf",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.46967779553502353,
+          "relevant": false,
+          "contentExcerpt": "Question Question 11: Consider the following Flask app code. The above flask app is running on \"http://127.0.0.1:5000\". Which of the following commands will return a runtime error? Select all that apply."
+        },
+        {
+          "chunkId": "cmxf3q0qx000xsuz4yg9th8o7",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.46911295612705917,
+          "relevant": false,
+          "contentExcerpt": "Question Question 7: Consider the following Python code."
+        }
+      ],
+      "precisionAt6": 0,
+      "precisionAt3": 0,
+      "relevantRetrieved": 0,
+      "cutoffRetained": 3,
+      "cutoffFalsePositiveRisk": 3,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-12",
+      "query": "Explain general relativity",
+      "courseCode": "BSCCS2003",
+      "topic": "No relevant note",
+      "relevantTerms": [
+        "relativity",
+        "spacetime",
+        "curvature",
+        "gravity"
+      ],
+      "executed": true,
+      "latencyMs": 755,
+      "chunks": [
+        {
+          "chunkId": "cmxf3x1op004fsuz4q2wrt383",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "similarity": 0.48068304437087983,
+          "relevant": false,
+          "contentExcerpt": "Question Question 25: Select all that apply. A.  B.  C.  D."
+        },
+        {
+          "chunkId": "cmxf3un1l001zsuz4k3miney3",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 2,
+          "pageEnd": 2,
+          "similarity": 0.44973457087618085,
+          "relevant": false,
+          "contentExcerpt": "Question Question 2: Consider the following models: Course and Enrollment corresponding to tables course and enrollment in SQLite database. Based on the model schemas, what relationship do the classes Course and Enrollment share? A. Many-to-Many B. One-to-Many C. One-to-One D. The tables are not at all related\n\nQuestion Question 3: Which of the following statements is correct?\nStatement 1: In Serv"
+        },
+        {
+          "chunkId": "cmxf3wv8e003tsuz46oklupfq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.4404063852988419,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the Flask SQLAlchemy data model. A. 1 B. 2 C. 3 D. 4\n\nQuestion Question 10: You write an algorithm to sort N numbers (stored in an array a[0] to a[N-1]) as follows:\nAlgorithm steps:\ni. Search through the list of numbers to find the lowest number - say it is position \"i\"\nii. Move a[i-1] to a[i], a[i-2] to a[i-1] etc, till a[0] to a[1]\niii. Place the original a[i] in po"
+        },
+        {
+          "chunkId": "cmxf3wvsn003vsuz44g0dlvq0",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.43944976771533406,
+          "relevant": false,
+          "contentExcerpt": "Question Question 11: Consider the following graph that represents the variation in bandwidth of a network for an entire day (24 hours). Three users were connected to the network at three different times of the day. What is the total data consumed in GigaBytes by all the users in 24 hrs? A. 547.2 GB B. 12 GB C. 43.2 GB D. 345.6 GB"
+        },
+        {
+          "chunkId": "cmxf3q3s00017suz47fmnctzn",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "similarity": 0.4375531593583749,
+          "relevant": false,
+          "contentExcerpt": "Question Question 13: Which of the following students is classified as \"Pass\" by the template? A. Alice B. Bob C. Kittu D. Carol"
+        },
+        {
+          "chunkId": "cmxf3pyz7000rsuz4n2fcaqkm",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "similarity": 0.428744096035373,
+          "relevant": false,
+          "contentExcerpt": "Question Question 3: Consider the following HTML and Python flask code. Assume that the Flask app is running at http://127.0.0.1:5000. Based on the above data, answer the given subquestions. What will be the rendered output for the following input in the form?"
+        }
+      ],
+      "precisionAt6": 0,
+      "precisionAt3": 0,
+      "relevantRetrieved": 0,
+      "cutoffRetained": 1,
+      "cutoffFalsePositiveRisk": 1,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-13",
+      "query": "Quantum chromodynamics",
+      "courseCode": "BSCCS2003",
+      "topic": "No relevant note",
+      "relevantTerms": [
+        "quantum",
+        "chromodynamics",
+        "quarks",
+        "gluons"
+      ],
+      "executed": true,
+      "latencyMs": 733,
+      "chunks": [
+        {
+          "chunkId": "cmxf3x1op004fsuz4q2wrt383",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "similarity": 0.4862361451245084,
+          "relevant": false,
+          "contentExcerpt": "Question Question 25: Select all that apply. A.  B.  C.  D."
+        },
+        {
+          "chunkId": "cmxf3q0qx000xsuz4yg9th8o7",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.4811651689873826,
+          "relevant": false,
+          "contentExcerpt": "Question Question 7: Consider the following Python code."
+        },
+        {
+          "chunkId": "cmxf3q2mq0013suz4j0j7w5ox",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "similarity": 0.4595688176174486,
+          "relevant": false,
+          "contentExcerpt": "Question Question 10: Consider the following Python Jinja2 template code. Select all that apply. A. python main.py MAD1 MAD2 MAD1_ Project MAD2_ Project B. python main.py MAD1 MAD2 MAD1_Project MAD2_Project Correct C. python main.py \"MAD1 MAD2 MAD1_Project MAD2_Project\" D. python main.py MAD1 MAD2 \"MAD1_Project\" \"MAD2_Project\" Correct\n\nQuestion Question 11: Suppose a client machine C is communicat"
+        },
+        {
+          "chunkId": "cmxf3q03o000vsuz4djzyle7f",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "similarity": 0.45725207151305824,
+          "relevant": false,
+          "contentExcerpt": "Question Question 6: Consider the following Python flask code. A. 55 B. 52 C. 10 D. TypeError"
+        },
+        {
+          "chunkId": "cmxf3q3s00017suz47fmnctzn",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "similarity": 0.4541677490335214,
+          "relevant": false,
+          "contentExcerpt": "Question Question 13: Which of the following students is classified as \"Pass\" by the template? A. Alice B. Bob C. Kittu D. Carol"
+        },
+        {
+          "chunkId": "cmxf3uslk002bsuz4pb4uvxre",
+          "title": "MAD-1 Quiz 2 - 16 August 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "similarity": 0.4520252329022163,
+          "relevant": false,
+          "contentExcerpt": "Question Question 12: Which of the following statements is/are true about Document Object Model (DOM)? Select all that apply. A. It is the programming interface for web documents. B. It is the abstract model of the document. C. Its structure is rigid and cannot be changed once created. D. It can only be manipulated with the help of JavaScript.\n\nQuestion Question 13: An e-commerce web application s"
+        }
+      ],
+      "precisionAt6": 0,
+      "precisionAt3": 0,
+      "relevantRetrieved": 0,
+      "cutoffRetained": 2,
+      "cutoffFalsePositiveRisk": 2,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-14",
+      "query": "For the previous question, explain the second step.",
+      "courseCode": "BSCCS2003",
+      "topic": "Follow-up",
+      "relevantTerms": [
+        "previous",
+        "second step",
+        "follow-up"
+      ],
+      "executed": true,
+      "latencyMs": 758,
+      "chunks": [
+        {
+          "chunkId": "cmxf3x1op004fsuz4q2wrt383",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 18,
+          "pageEnd": 18,
+          "similarity": 0.5895319440186034,
+          "relevant": false,
+          "contentExcerpt": "Question Question 25: Select all that apply. A.  B.  C.  D."
+        },
+        {
+          "chunkId": "cmxf3q0qx000xsuz4yg9th8o7",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.5802438563109191,
+          "relevant": false,
+          "contentExcerpt": "Question Question 7: Consider the following Python code."
+        },
+        {
+          "chunkId": "cmxf3wv8e003tsuz46oklupfq",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 6,
+          "pageEnd": 6,
+          "similarity": 0.5325957985217104,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the Flask SQLAlchemy data model. A. 1 B. 2 C. 3 D. 4\n\nQuestion Question 10: You write an algorithm to sort N numbers (stored in an array a[0] to a[N-1]) as follows:\nAlgorithm steps:\ni. Search through the list of numbers to find the lowest number - say it is position \"i\"\nii. Move a[i-1] to a[i], a[i-2] to a[i-1] etc, till a[0] to a[1]\niii. Place the original a[i] in po"
+        },
+        {
+          "chunkId": "cmxf3q03o000vsuz4djzyle7f",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "similarity": 0.5297540282593041,
+          "relevant": false,
+          "contentExcerpt": "Question Question 6: Consider the following Python flask code. A. 55 B. 52 C. 10 D. TypeError"
+        },
+        {
+          "chunkId": "cmxf3pyz7000rsuz4n2fcaqkm",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 3,
+          "pageEnd": 3,
+          "similarity": 0.5283559238749334,
+          "relevant": false,
+          "contentExcerpt": "Question Question 3: Consider the following HTML and Python flask code. Assume that the Flask app is running at http://127.0.0.1:5000. Based on the above data, answer the given subquestions. What will be the rendered output for the following input in the form?"
+        },
+        {
+          "chunkId": "cmxf3q1xb0011suz4pqm7ltw0",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 8,
+          "pageEnd": 8,
+          "similarity": 0.5264963849157568,
+          "relevant": false,
+          "contentExcerpt": "Question Question 9: Consider the following Python Flask code. Select all that apply. A.  B. Correct C.  D. Correct"
+        }
+      ],
+      "precisionAt6": 0,
+      "precisionAt3": 0,
+      "relevantRetrieved": 0,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 6,
+      "cutoffFalseNegativeRisk": 0
+    },
+    {
+      "id": "R-15",
+      "query": "Route template",
+      "courseCode": "BSCCS2003",
+      "topic": "Short ambiguous query",
+      "relevantTerms": [
+        "route",
+        "template",
+        "Flask",
+        "Jinja"
+      ],
+      "executed": true,
+      "latencyMs": 683,
+      "chunks": [
+        {
+          "chunkId": "cmxf3q3s00017suz47fmnctzn",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 11,
+          "pageEnd": 11,
+          "similarity": 0.5747123811406473,
+          "relevant": true,
+          "contentExcerpt": "Question Question 13: Which of the following students is classified as \"Pass\" by the template? A. Alice B. Bob C. Kittu D. Carol"
+        },
+        {
+          "chunkId": "cmxf3q2mq0013suz4j0j7w5ox",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 9,
+          "pageEnd": 9,
+          "similarity": 0.5597319272976805,
+          "relevant": true,
+          "contentExcerpt": "Question Question 10: Consider the following Python Jinja2 template code. Select all that apply. A. python main.py MAD1 MAD2 MAD1_ Project MAD2_ Project B. python main.py MAD1 MAD2 MAD1_Project MAD2_Project Correct C. python main.py \"MAD1 MAD2 MAD1_Project MAD2_Project\" D. python main.py MAD1 MAD2 \"MAD1_Project\" \"MAD2_Project\" Correct\n\nQuestion Question 11: Suppose a client machine C is communicat"
+        },
+        {
+          "chunkId": "cmxf3wzyl0049suz43gnp91xc",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 15,
+          "pageEnd": 15,
+          "similarity": 0.5595740327622706,
+          "relevant": true,
+          "contentExcerpt": "Question Question 21: Consider the following HTML templates and Python Flask code. A. ====== 1 passed, 1 deselected in 0.02s ========= B. ====== 1 passed, 2 deselected in 0.02s ========= C. ====== 1 failed, 1 deselected in 0.02s ========= D. ====== 1 failed, 2 deselected in 0.02s ========="
+        },
+        {
+          "chunkId": "cmxf3q1c1000zsuz4hi7pfsc1",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 7,
+          "pageEnd": 7,
+          "similarity": 0.5524951011871199,
+          "relevant": true,
+          "contentExcerpt": "Question Question 8: Consider the following Python flask code. A. Admin Panel Correct B. User: admin C. 404 Error D. Internal Server Error"
+        },
+        {
+          "chunkId": "cmxf3q03o000vsuz4djzyle7f",
+          "title": "MAD-1 Quiz 1 - 19 July 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 5,
+          "pageEnd": 5,
+          "similarity": 0.5428963197995997,
+          "relevant": true,
+          "contentExcerpt": "Question Question 6: Consider the following Python flask code. A. 55 B. 52 C. 10 D. TypeError"
+        },
+        {
+          "chunkId": "cmxf3wu4t003psuz4wpsyzs2r",
+          "title": "MAD-1 End-Term - 10 May 2026",
+          "courseCode": "BSCCS2003",
+          "weekNumber": null,
+          "pageStart": 4,
+          "pageEnd": 4,
+          "similarity": 0.534351527464453,
+          "relevant": true,
+          "contentExcerpt": "Question Question 7: Consider the following Python Flask code. Select all that apply. A. Correct B. quizspacee.com C. Correct D. E Correct"
+        }
+      ],
+      "precisionAt6": 1,
+      "precisionAt3": 1,
+      "relevantRetrieved": 6,
+      "cutoffRetained": 6,
+      "cutoffFalsePositiveRisk": 0,
+      "cutoffFalseNegativeRisk": 0
+    }
+  ]
+}

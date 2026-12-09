@@ -1,0 +1,25 @@
+node_modules/
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+**/coverage/
+**/*.tsbuildinfo
+**/.env*
+!.env.example
+!**/.env.example
+uploads/*
+!uploads/.gitkeep
+.DS_Store
+coverage/
+*.log
+
+# Source PDFs and local document/image data are not part of the application source.
+/test-papers/*.pdf
+/generated-images/*
+!/generated-images/.gitkeep
+
+# Generated tutor images
+/generate-images/
+/generated-images/*
+!/generated-images/.gitkeep
