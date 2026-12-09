@@ -52,6 +52,16 @@ API base URL: `http://localhost:5000/api/v1`
 
 Health: `GET /api/v1/health`
 
+## Deploying on Vercel
+
+The repository supports separate Vercel projects for the frontend and API:
+
+1. Create a frontend project from this repository with **Root Directory** set to `frontend`. Use the Next.js preset and set `NEXT_PUBLIC_API_BASE_URL` to the backend deployment URL ending in `/api/v1`.
+2. Create a backend project from the same repository with **Root Directory** set to `.`. Vercel detects the default-exported Express app in `src/app.js`; `vercel.json` sets a 60-second function limit. Vercel's `VERCEL` environment flag makes Admin JSON uploads process inline before the function returns instead of relying on `setImmediate` background work.
+3. Configure the backend project's `DATABASE_URL`, `DIRECT_URL`, `GEMINI_API_KEY`, `INGESTION_API_KEY`, and `CORS_ORIGIN`. `CORS_ORIGIN` must include the deployed frontend origin. Run `npx prisma migrate deploy` against the production database before accepting uploads.
+
+Vercel functions can still have cold starts; this setup avoids a sleeping always-on service but does not guarantee warm instances. Admin JSON ingestion must complete within the configured function duration. PDF uploads and generated images currently use local filesystem paths; Vercel's `/tmp` is transient, so those files are not durable across invocations. Use persistent object storage before relying on PDF reprocessing or generated-image URLs in production.
+
 ## Document ingestion flow
 
 1. `POST /api/v1/documents/upload` with multipart field `file`, plus `courseCode`, `courseName`, `weekNumber`, and optional `title`.

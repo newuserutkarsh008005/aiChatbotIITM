@@ -19,7 +19,7 @@ const schema = z.object({
   CLOUDFLARE_IMAGE_MODEL: z.string().default('@cf/black-forest-labs/flux-1-schnell'),
 
   VISUALIZATION_ENABLED: z.enum(['true', 'false']).default('true'),
-  GENERATED_IMAGE_DIR: z.string().default('./generated-images'),
+  GENERATED_IMAGE_DIR: z.string().default(process.env.VERCEL ? '/tmp/iitm-ai-tutor/generated-images' : './generated-images'),
 
   GROQ_CHAT_MODEL: z.string().default('llama-3.3-70b-versatile'),
   GEMINI_EMBEDDING_MODEL: z.string().default('gemini-embedding-001'),
@@ -29,7 +29,7 @@ const schema = z.object({
   AI_FALLBACK_PROVIDER: z.enum(['gemini', 'groq']).default('groq'),
 
   INGESTION_API_KEY: z.string().optional(),
-  UPLOAD_DIR: z.string().default('./uploads'),
+  UPLOAD_DIR: z.string().default(process.env.VERCEL ? '/tmp/iitm-ai-tutor/uploads' : './uploads'),
   MAX_UPLOAD_MB: z.coerce.number().positive().default(25),
   CHUNK_SIZE_CHARS: z.coerce.number().int().positive().default(1200),
   CHUNK_OVERLAP_CHARS: z.coerce.number().int().nonnegative().default(180),

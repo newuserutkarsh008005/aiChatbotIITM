@@ -93,6 +93,26 @@ function startProcessing(documentId) {
   });
 }
 
+async function processInlineForVercel(documentId, res, successMessage) {
+  try {
+    const processing = await processDocument(documentId);
+    const document = await prisma.studyDocument.findUnique({
+      where: { id: documentId },
+      select: historySelect()
+    });
+    return ok(res, { ...document, processing }, successMessage);
+  } catch (error) {
+    const document = await prisma.studyDocument.findUnique({
+      where: { id: documentId },
+      select: historySelect()
+    }).catch(() => null);
+    return fail(res, 422, 'PROCESSING_FAILED', 'The JSON was saved but processing failed', {
+      message: String(error.message || 'Processing failed').slice(0, 1000),
+      document
+    });
+  }
+}
+
 router.use(requireAdminKey);
 
 router.get('/catalog', (_req, res) => ok(res, academicCatalog));
@@ -177,6 +197,9 @@ router.post('/content', async (req, res, next) => {
       },
       select: historySelect()
     });
+    if (process.env.VERCEL) {
+      return processInlineForVercel(document.id, res, 'JSON uploaded and processed');
+    }
     startProcessing(document.id);
     return ok(res, { ...document, validationWarnings: validation.warnings }, 'JSON accepted; processing started', 202);
   } catch (error) {
@@ -236,6 +259,9 @@ router.post('/content/:id/process', async (req, res, next) => {
       return fail(res, 409, 'CONTENT_ALREADY_PROCESSED', 'This upload is already complete');
     }
     await prisma.studyDocument.update({ where: { id: document.id }, data: { status: 'PENDING', errorMessage: null } });
+    if (process.env.VERCEL) {
+      return processInlineForVercel(document.id, res, 'Retry processed');
+    }
     startProcessing(document.id);
     return ok(res, { ...document, status: 'PENDING' }, 'Retry processing started', 202);
   } catch (error) { return next(error); }
