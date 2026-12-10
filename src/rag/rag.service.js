@@ -1,10 +1,8 @@
 import { prisma } from '../config/database.js';
-import { extractPdfPages } from './extractors/pdf.extractor.js';
 import { buildWeekJson } from './json-generator/week-json.generator.js';
 import { chunkPages } from './chunking/chunker.js';
 import { embedText } from '../ai/providers/gemini.provider.js';
 import { env } from '../config/env.js';
-import { processQuestionDocument } from '../modules/pyq/question-document.service.js';
 
 export async function processDocument(documentId) {
   const doc = await prisma.studyDocument.findUnique({ where: { id: documentId } });
@@ -13,9 +11,13 @@ export async function processDocument(documentId) {
     const { processJsonDocument } = await import('./json-document.service.js');
     return processJsonDocument(doc);
   }
-  if (doc.documentType !== 'NOTES') return processQuestionDocument(doc);
+  if (doc.documentType !== 'NOTES') {
+    const { processQuestionDocument } = await import('../modules/pyq/question-document.service.js');
+    return processQuestionDocument(doc);
+  }
   await prisma.studyDocument.update({ where: { id: documentId }, data: { status: 'PROCESSING', processingStartedAt: new Date(), errorMessage: null } });
   try {
+    const { extractPdfPages } = await import('./extractors/pdf.extractor.js');
     const { pageCount, pages } = await extractPdfPages(doc.localPath);
     const extractedChars = pages.reduce((sum, p) => sum + p.text.length, 0);
     if (extractedChars < 40) {

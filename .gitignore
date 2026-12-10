@@ -1,6 +1,7 @@
 node_modules/
 **/node_modules/
 **/.next/
+**/.vercel/
 **/out/
 **/build/
 **/coverage/
@@ -23,3 +24,5 @@ coverage/
 /generate-images/
 /generated-images/*
 !/generated-images/.gitkeep
+.vercel
+.env*
