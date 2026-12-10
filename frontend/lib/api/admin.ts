@@ -1,5 +1,5 @@
 import { apiRequest } from "@/lib/api/client";
-import type { JsonValue } from "@/lib/api/types";
+import type { JsonValue, StudyDocumentSummary } from "@/lib/api/types";
 
 export interface AdminSubject {
   code: string;
@@ -80,6 +80,34 @@ export interface AdminUploadDetail extends AdminUploadRecord {
 
 function adminHeaders(adminKey: string): HeadersInit {
   return { "x-ingestion-key": adminKey };
+}
+
+export async function uploadAdminNotesPdf(
+  adminKey: string,
+  file: File,
+  metadata: { courseCode: string; courseName: string; weekNumber: number; title?: string }
+): Promise<StudyDocumentSummary> {
+  const body = new FormData();
+  body.append("file", file);
+  body.append("courseCode", metadata.courseCode);
+  body.append("courseName", metadata.courseName);
+  body.append("documentType", "NOTES");
+  body.append("weekNumber", String(metadata.weekNumber));
+  if (metadata.title) body.append("title", metadata.title);
+
+  const response = await apiRequest<{ document: StudyDocumentSummary }>("/documents/upload", {
+    method: "POST",
+    headers: adminHeaders(adminKey),
+    body,
+  });
+  return response.data.document;
+}
+
+export async function processAdminNotesPdf(adminKey: string, documentId: string): Promise<void> {
+  await apiRequest<unknown>(`/documents/${encodeURIComponent(documentId)}/process`, {
+    method: "POST",
+    headers: adminHeaders(adminKey),
+  });
 }
 
 export async function getAdminCatalog(adminKey: string): Promise<AdminCatalog> {

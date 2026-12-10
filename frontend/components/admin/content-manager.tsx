@@ -2,9 +2,9 @@
 
 import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { AlertCircle, Check, Clipboard, FileJson2, FileUp, KeyRound, LoaderCircle, LockKeyhole, RefreshCw, ShieldCheck, Trash2, Upload, WandSparkles } from "lucide-react";
+import { AlertCircle, BookOpenText, Check, Clipboard, FileJson2, FileUp, KeyRound, LoaderCircle, LockKeyhole, RefreshCw, ShieldCheck, Trash2, Upload, WandSparkles } from "lucide-react";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
-import { getAdminCatalog, getAdminUpload, listAdminUploads, retryAdminUpload, uploadAdminContent, validateAdminContent, type AdminMetadata, type AdminUploadRecord, type AdminValidationResult } from "@/lib/api/admin";
+import { getAdminCatalog, getAdminUpload, listAdminUploads, processAdminNotesPdf, retryAdminUpload, uploadAdminContent, uploadAdminNotesPdf, validateAdminContent, type AdminMetadata, type AdminUploadRecord, type AdminValidationResult } from "@/lib/api/admin";
 import type { JsonValue } from "@/lib/api/types";
 import { Button } from "@/components/ui/button";
 
@@ -70,6 +70,7 @@ function getRecordPreview(content: unknown, category: string) {
 export function ContentManager() {
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const notesFileInputRef = useRef<HTMLInputElement>(null);
   const [keyDraft, setKeyDraft] = useState("");
   const [adminKey, setAdminKey] = useState("");
   const [authCycle, setAuthCycle] = useState(0);
@@ -92,6 +93,12 @@ export function ContentManager() {
   const [validating, setValidating] = useState(false);
   const [selectedUploadId, setSelectedUploadId] = useState("");
   const [actionMessage, setActionMessage] = useState("");
+  const [notesFile, setNotesFile] = useState<File | null>(null);
+  const [notesWeekNumber, setNotesWeekNumber] = useState("");
+  const [notesTitle, setNotesTitle] = useState("");
+  const [notesError, setNotesError] = useState("");
+  const [notesMessage, setNotesMessage] = useState("");
+  const [notesUploading, setNotesUploading] = useState(false);
 
   const catalogQuery = useQuery({
     queryKey: ["admin-catalog", authCycle],
@@ -300,6 +307,43 @@ export function ContentManager() {
     }
   }
 
+  async function handleNotesUpload() {
+    setNotesError("");
+    setNotesMessage("");
+    if (!currentSubject || !notesFile || !notesWeekNumber) {
+      setNotesError("Select a subject, choose a PDF, and enter its week number.");
+      return;
+    }
+    const week = Number(notesWeekNumber);
+    if (!Number.isInteger(week) || week < 1) {
+      setNotesError("Week number must be a positive whole number.");
+      return;
+    }
+
+    setNotesUploading(true);
+    try {
+      const document = await uploadAdminNotesPdf(adminKey, notesFile, {
+        courseCode: currentSubject.code,
+        courseName: currentSubject.name,
+        weekNumber: week,
+        ...(notesTitle.trim() ? { title: notesTitle.trim() } : {})
+      });
+      try {
+        await processAdminNotesPdf(adminKey, document.id);
+        setNotesMessage("Notes uploaded and indexed successfully.");
+        setNotesFile(null);
+        setNotesTitle("");
+        if (notesFileInputRef.current) notesFileInputRef.current.value = "";
+      } catch (error) {
+        setNotesError(`PDF uploaded, but indexing failed: ${apiErrorMessage(error)}`);
+      }
+    } catch (error) {
+      setNotesError(apiErrorMessage(error));
+    } finally {
+      setNotesUploading(false);
+    }
+  }
+
   async function handleRetry(record: AdminUploadRecord) {
     setActionMessage("");
     setUploadError("");
@@ -369,6 +413,39 @@ export function ContentManager() {
                 {categoryCode === "NOTES" && <label className="filter-control"><span>Week number</span><input type="number" min="1" step="1" value={weekNumber} onChange={event => { setWeekNumber(event.target.value); resetValidation(); }} placeholder="Required for Notes" /></label>}
               </div>
               {currentSubject && currentLevel && <p className="admin-selection-summary">{currentProgram?.name} <span>/</span> {currentLevel.name} <span>/</span> <strong>{currentSubject.code} · {currentSubject.name}</strong>{currentCategory && <> <span>/</span> {currentCategory.label}</>}</p>}
+            </section>
+
+            <section className="admin-section" aria-labelledby="admin-notes-heading">
+              <div className="admin-section-heading"><span className="admin-step-number"><BookOpenText size={14} aria-hidden="true" /></span><div><h3 id="admin-notes-heading">Upload notes PDF</h3><p>Upload and index course notes separately from structured question JSON.</p></div></div>
+              <div className="admin-notes-grid">
+                <label className="filter-control"><span>Week number</span><input type="number" min="1" step="1" value={notesWeekNumber} onChange={event => setNotesWeekNumber(event.target.value)} placeholder="Required" /></label>
+                <label className="filter-control"><span>Notes title <small>Optional</small></span><input type="text" maxLength={200} value={notesTitle} onChange={event => setNotesTitle(event.target.value)} placeholder="Defaults to PDF filename" /></label>
+              </div>
+              <div className="admin-file-drop admin-notes-file-drop">
+                <input ref={notesFileInputRef} className="sr-only" type="file" accept=".pdf,application/pdf" onChange={event => {
+                  const file = event.target.files?.[0] ?? null;
+                  setNotesError("");
+                  setNotesMessage("");
+                  if (file && (!file.name.toLowerCase().endsWith(".pdf") || (file.type && file.type !== "application/pdf"))) {
+                    setNotesFile(null);
+                    setNotesError("Choose a PDF file.");
+                    event.target.value = "";
+                    return;
+                  }
+                  setNotesFile(file);
+                }} aria-label="Choose notes PDF" />
+                {notesFile ? <><BookOpenText size={19} /><strong>{notesFile.name}</strong><span>{(notesFile.size / 1024 / 1024).toFixed(2)} MB</span></> : <><FileUp size={19} /><strong>Choose a notes PDF</strong><span>PDF only · upload size limit is configured by the server</span></>}
+                <div className="admin-notes-file-actions">
+                  <Button type="button" variant="outline" size="sm" onClick={() => notesFileInputRef.current?.click()}><FileUp size={14} />{notesFile ? "Replace PDF" : "Browse files"}</Button>
+                  {notesFile && <Button type="button" variant="ghost" size="sm" onClick={() => { setNotesFile(null); if (notesFileInputRef.current) notesFileInputRef.current.value = ""; }}><Trash2 size={14} />Remove</Button>}
+                </div>
+              </div>
+              <div className="admin-notes-submit-row">
+                <span>{currentSubject ? `${currentSubject.code} · ${currentSubject.name}` : "Select a subject above first"}</span>
+                <Button type="button" onClick={() => void handleNotesUpload()} disabled={notesUploading || !currentSubject || !notesFile || !notesWeekNumber}>{notesUploading ? <><LoaderCircle className="admin-spin" />Uploading and indexing…</> : <><Upload size={15} />Upload and index notes</>}</Button>
+              </div>
+              {notesError && <p className="admin-error" role="alert">{notesError}</p>}
+              {notesMessage && <p className="admin-success" role="status">{notesMessage}</p>}
             </section>
 
             <section className="admin-section" aria-labelledby="admin-json-heading">
