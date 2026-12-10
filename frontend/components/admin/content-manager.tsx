@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { AlertCircle, BookOpenText, Check, Clipboard, FileJson2, FileUp, KeyRound, LoaderCircle, LockKeyhole, RefreshCw, ShieldCheck, Trash2, Upload, WandSparkles } from "lucide-react";
 import { ApiError, apiErrorMessage } from "@/lib/api/client";
-import { getAdminCatalog, getAdminUpload, listAdminUploads, processAdminNotesPdf, retryAdminUpload, uploadAdminContent, uploadAdminNotesPdf, validateAdminContent, type AdminMetadata, type AdminUploadRecord, type AdminValidationResult } from "@/lib/api/admin";
+import { getAdminCatalog, getAdminUpload, listAdminUploads, retryAdminUpload, uploadAdminContent, validateAdminContent, type AdminMetadata, type AdminUploadRecord, type AdminValidationResult } from "@/lib/api/admin";
 import type { JsonValue } from "@/lib/api/types";
 import { Button } from "@/components/ui/button";
 
@@ -70,7 +70,6 @@ function getRecordPreview(content: unknown, category: string) {
 export function ContentManager() {
   const queryClient = useQueryClient();
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const notesFileInputRef = useRef<HTMLInputElement>(null);
   const [keyDraft, setKeyDraft] = useState("");
   const [adminKey, setAdminKey] = useState("");
   const [authCycle, setAuthCycle] = useState(0);
@@ -93,11 +92,13 @@ export function ContentManager() {
   const [validating, setValidating] = useState(false);
   const [selectedUploadId, setSelectedUploadId] = useState("");
   const [actionMessage, setActionMessage] = useState("");
-  const [notesFile, setNotesFile] = useState<File | null>(null);
+  const [notesJson, setNotesJson] = useState("");
   const [notesWeekNumber, setNotesWeekNumber] = useState("");
-  const [notesTitle, setNotesTitle] = useState("");
   const [notesError, setNotesError] = useState("");
   const [notesMessage, setNotesMessage] = useState("");
+  const [notesValidation, setNotesValidation] = useState<AdminValidationResult | null>(null);
+  const [notesValidatedSignature, setNotesValidatedSignature] = useState("");
+  const [notesValidating, setNotesValidating] = useState(false);
   const [notesUploading, setNotesUploading] = useState(false);
 
   const catalogQuery = useQuery({
@@ -307,11 +308,33 @@ export function ContentManager() {
     }
   }
 
-  async function handleNotesUpload() {
+  const notesMetadata: AdminMetadata | null = currentProgram && currentLevel && currentSubject && notesWeekNumber
+    ? {
+      program: currentProgram.code,
+      academicLevel: currentLevel.code,
+      subjectCode: currentSubject.code,
+      contentCategory: "NOTES",
+      weekNumber: Number(notesWeekNumber)
+    }
+    : null;
+  const notesSignature = notesMetadata ? `${JSON.stringify(notesMetadata)}\u0000${notesJson}` : "";
+  let parsedNotes: unknown = null;
+  if (notesJson.trim()) {
+    try { parsedNotes = JSON.parse(notesJson) as unknown; } catch { parsedNotes = null; }
+  }
+  const notesPreview = getRecordPreview(parsedNotes, "NOTES");
+  const notesRecordCount = isObject(parsedNotes)
+    ? (Array.isArray(parsedNotes.pages) ? parsedNotes.pages.length : Array.isArray(parsedNotes.sections) ? parsedNotes.sections.length : 1)
+    : 0;
+  const notesIsValidated = Boolean(notesValidation?.valid && notesValidatedSignature === notesSignature);
+
+  async function handleNotesValidate() {
     setNotesError("");
     setNotesMessage("");
-    if (!currentSubject || !notesFile || !notesWeekNumber) {
-      setNotesError("Select a subject, choose a PDF, and enter its week number.");
+    setNotesValidation(null);
+    setNotesValidatedSignature("");
+    if (!notesMetadata) {
+      setNotesError("Select a program, academic level, subject, and week number first.");
       return;
     }
     const week = Number(notesWeekNumber);
@@ -319,26 +342,57 @@ export function ContentManager() {
       setNotesError("Week number must be a positive whole number.");
       return;
     }
+    if (new TextEncoder().encode(notesJson).byteLength > 3 * 1024 * 1024) {
+      setNotesError("Notes JSON must be 3 MB or smaller.");
+      return;
+    }
+    let content: unknown;
+    try { content = JSON.parse(notesJson) as unknown; } catch {
+      setNotesError("JSON syntax is invalid. Check the notes content and try again.");
+      return;
+    }
+    const shapeError = localContentCheck("NOTES", content);
+    if (shapeError) {
+      setNotesError(shapeError);
+      return;
+    }
 
+    setNotesValidating(true);
+    try {
+      const result = await validateAdminContent(adminKey, notesMetadata, content as JsonValue);
+      setNotesValidation(result);
+      setNotesValidatedSignature(notesSignature);
+    } catch (error) {
+      setNotesError(error instanceof ApiError && error.details ? JSON.stringify(error.details, null, 2) : apiErrorMessage(error));
+    } finally {
+      setNotesValidating(false);
+    }
+  }
+
+  async function handleNotesUpload() {
+    if (!notesMetadata || !notesIsValidated || !parsedNotes) return;
+    setNotesError("");
+    setNotesMessage("");
     setNotesUploading(true);
     try {
-      const document = await uploadAdminNotesPdf(adminKey, notesFile, {
-        courseCode: currentSubject.code,
-        courseName: currentSubject.name,
-        weekNumber: week,
-        ...(notesTitle.trim() ? { title: notesTitle.trim() } : {})
-      });
-      try {
-        await processAdminNotesPdf(adminKey, document.id);
-        setNotesMessage("Notes uploaded and indexed successfully.");
-        setNotesFile(null);
-        setNotesTitle("");
-        if (notesFileInputRef.current) notesFileInputRef.current.value = "";
-      } catch (error) {
-        setNotesError(`PDF uploaded, but indexing failed: ${apiErrorMessage(error)}`);
-      }
+      const uploaded = await uploadAdminContent(adminKey, notesMetadata, parsedNotes as JsonValue);
+      setSelectedUploadId(uploaded.id);
+      setNotesMessage("Notes upload accepted. Processing status will update in the upload history.");
+      setNotesJson("");
+      setNotesValidation(null);
+      setNotesValidatedSignature("");
+      await queryClient.invalidateQueries({ queryKey: ["admin-content-history", authCycle] });
     } catch (error) {
-      setNotesError(apiErrorMessage(error));
+      if (error instanceof ApiError && error.code === "DUPLICATE_CONTENT") {
+        const duplicate = isObject(error.details) && isObject(error.details.document) ? error.details.document : null;
+        if (duplicate && typeof duplicate.id === "string") {
+          setSelectedUploadId(duplicate.id);
+          await queryClient.invalidateQueries({ queryKey: ["admin-content-history", authCycle] });
+        }
+        setNotesError("These exact notes have already been uploaded. Check the existing history entry.");
+      } else {
+        setNotesError(apiErrorMessage(error));
+      }
     } finally {
       setNotesUploading(false);
     }
@@ -416,33 +470,30 @@ export function ContentManager() {
             </section>
 
             <section className="admin-section" aria-labelledby="admin-notes-heading">
-              <div className="admin-section-heading"><span className="admin-step-number"><BookOpenText size={14} aria-hidden="true" /></span><div><h3 id="admin-notes-heading">Upload notes PDF</h3><p>Upload and index course notes separately from structured question JSON.</p></div></div>
+              <div className="admin-section-heading"><span className="admin-step-number"><BookOpenText size={14} aria-hidden="true" /></span><div><h3 id="admin-notes-heading">Paste notes JSON</h3><p>Paste structured course notes as pages, sections, or a content string.</p></div></div>
               <div className="admin-notes-grid">
-                <label className="filter-control"><span>Week number</span><input type="number" min="1" step="1" value={notesWeekNumber} onChange={event => setNotesWeekNumber(event.target.value)} placeholder="Required" /></label>
-                <label className="filter-control"><span>Notes title <small>Optional</small></span><input type="text" maxLength={200} value={notesTitle} onChange={event => setNotesTitle(event.target.value)} placeholder="Defaults to PDF filename" /></label>
+                <label className="filter-control"><span>Week number</span><input type="number" min="1" step="1" value={notesWeekNumber} onChange={event => { setNotesWeekNumber(event.target.value); setNotesValidation(null); setNotesValidatedSignature(""); setNotesError(""); }} placeholder="Required" /></label>
+                <span className="admin-notes-placement">{currentSubject ? `${currentProgram?.name} / ${currentLevel?.name} / ${currentSubject.code} · ${currentSubject.name}` : "Select a program, level, and subject above"}</span>
               </div>
-              <div className="admin-file-drop admin-notes-file-drop">
-                <input ref={notesFileInputRef} className="sr-only" type="file" accept=".pdf,application/pdf" onChange={event => {
-                  const file = event.target.files?.[0] ?? null;
-                  setNotesError("");
-                  setNotesMessage("");
-                  if (file && (!file.name.toLowerCase().endsWith(".pdf") || (file.type && file.type !== "application/pdf"))) {
-                    setNotesFile(null);
-                    setNotesError("Choose a PDF file.");
-                    event.target.value = "";
-                    return;
-                  }
-                  setNotesFile(file);
-                }} aria-label="Choose notes PDF" />
-                {notesFile ? <><BookOpenText size={19} /><strong>{notesFile.name}</strong><span>{(notesFile.size / 1024 / 1024).toFixed(2)} MB</span></> : <><FileUp size={19} /><strong>Choose a notes PDF</strong><span>PDF only · upload size limit is configured by the server</span></>}
-                <div className="admin-notes-file-actions">
-                  <Button type="button" variant="outline" size="sm" onClick={() => notesFileInputRef.current?.click()}><FileUp size={14} />{notesFile ? "Replace PDF" : "Browse files"}</Button>
-                  {notesFile && <Button type="button" variant="ghost" size="sm" onClick={() => { setNotesFile(null); if (notesFileInputRef.current) notesFileInputRef.current.value = ""; }}><Trash2 size={14} />Remove</Button>}
+              <div className="admin-source-toolbar">
+                <span className="admin-editor-hint">Notes JSON · 3 MB maximum</span>
+                <div className="admin-editor-actions">
+                  <Button type="button" variant="ghost" size="sm" onClick={() => { try { setNotesJson(JSON.stringify(JSON.parse(notesJson), null, 2)); setNotesValidation(null); setNotesValidatedSignature(""); setNotesError(""); } catch { setNotesError("Cannot format invalid JSON. Fix the syntax first."); } }} disabled={!notesJson.trim()}><WandSparkles size={14} />Format</Button>
+                  <Button type="button" variant="ghost" size="sm" onClick={() => { setNotesJson(""); setNotesValidation(null); setNotesValidatedSignature(""); setNotesError(""); setNotesMessage(""); }} disabled={!notesJson}><Trash2 size={14} />Clear</Button>
                 </div>
               </div>
-              <div className="admin-notes-submit-row">
-                <span>{currentSubject ? `${currentSubject.code} · ${currentSubject.name}` : "Select a subject above first"}</span>
-                <Button type="button" onClick={() => void handleNotesUpload()} disabled={notesUploading || !currentSubject || !notesFile || !notesWeekNumber}>{notesUploading ? <><LoaderCircle className="admin-spin" />Uploading and indexing…</> : <><Upload size={15} />Upload and index notes</>}</Button>
+              <label className="sr-only" htmlFor="admin-notes-json-input">Paste notes JSON</label>
+              <textarea id="admin-notes-json-input" className="admin-json-editor" spellCheck={false} value={notesJson} onChange={event => { setNotesJson(event.target.value); setNotesValidation(null); setNotesValidatedSignature(""); setNotesError(""); setNotesMessage(""); }} placeholder={'{\n  "sections": [\n    { "title": "Topic", "content": "Notes text..." }\n  ]\n}'} />
+              <div className="admin-validation-row">
+                <span>{notesRecordCount} notes records detected</span>
+                <Button type="button" variant="outline" onClick={() => void handleNotesValidate()} disabled={notesValidating || !notesJson.trim() || !notesMetadata}>{notesValidating ? <><LoaderCircle className="admin-spin" />Validating…</> : <><Check size={15} />Validate notes JSON</>}</Button>
+              </div>
+              {notesValidation && notesValidatedSignature === notesSignature && <div className="admin-valid-banner"><Check size={15} />Valid for Notes · {notesValidation.recordCount} records</div>}
+              {notesValidation?.warnings.map((warning, index) => <div className="admin-warning" key={`${warning.path}-${index}`}><AlertCircle size={15} /><span><strong>{warning.path}</strong> · {warning.message}</span></div>)}
+              {notesPreview.length > 0 && <div className="admin-preview-list">{notesPreview.map((record, index) => <article key={`${record.label}-${index}`}><span>{record.label}</span><p>{record.text || "No text supplied; inspect source content before relying on this item."}</p></article>)}{notesRecordCount > notesPreview.length && <small>Showing {notesPreview.length} of {notesRecordCount} records.</small>}</div>}
+              <div className="admin-notes-upload-row">
+                <Button type="button" className="admin-upload-button" onClick={() => void handleNotesUpload()} disabled={notesUploading || !notesIsValidated}>{notesUploading ? <><LoaderCircle className="admin-spin" />Uploading…</> : <><Upload size={15} />Upload and process notes</>}</Button>
+                {!notesIsValidated && <span>Validate the pasted notes JSON to enable upload.</span>}
               </div>
               {notesError && <p className="admin-error" role="alert">{notesError}</p>}
               {notesMessage && <p className="admin-success" role="status">{notesMessage}</p>}

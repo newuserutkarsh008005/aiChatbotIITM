@@ -40,9 +40,7 @@ export async function apiRequest<T>(path: string, init: RequestInit = {}): Promi
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   const headers = new Headers(init.headers);
-  if (init.body && !(typeof FormData !== "undefined" && init.body instanceof FormData) && !headers.has("content-type")) {
-    headers.set("content-type", "application/json");
-  }
+  if (init.body && !headers.has("content-type")) headers.set("content-type", "application/json");
 
   try {
     const response = await fetch(`${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`, {
